@@ -4,7 +4,7 @@ import json
 home = Path.home()
 source = Path(__file__).resolve().parent / 'AGENTS.md'
 paths = [home / '.agents/AGENTS.md', home / '.codex/AGENTS.md', home / '.gemini/AGENTS.md', home / '.dsh/AGENTS.md']
-skills = ['animate', 'animation-vocabulary', 'design-taste-frontend', 'grilling', 'review-animations', 'ultracite', 'yomiyasu']
+skills = ['animate', 'animation-vocabulary', 'design-taste-frontend', 'grilling', 'review-animations', 'stack-diagram', 'ultracite', 'yomiyasu']
 errors = []
 for path in paths:
     ok = path.is_file() and path.resolve() == source
