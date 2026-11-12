@@ -54,3 +54,14 @@ with tempfile.TemporaryDirectory() as td:
  else:raise AssertionError('conflict not detected')
  assert (root/'local/a').read_text()=='a\nlocal\nz\n'
  print('PASS: conflicting changes are rejected without altering local file')
+with tempfile.TemporaryDirectory() as td:
+ root=Path(td); m.HOME=root
+ cli=root/'.local/bin/openspec';cli.parent.mkdir(parents=True)
+ cli.write_text('#!/bin/sh\nprintf "1.14.2\\n"\n');cli.chmod(0o755)
+ m.git=lambda args,cwd=None,data=None: json.dumps({'version':'1.14.2'}).encode()
+ m.verify_openspec_version(root,'HEAD')
+ m.git=lambda args,cwd=None,data=None: json.dumps({'version':'2.0.0'}).encode()
+ try: m.verify_openspec_version(root,'HEAD')
+ except m.OpenSpecVersionMismatch: pass
+ else: raise AssertionError('OpenSpec CLI mismatch was accepted')
+ print('PASS: OpenSpec skills are held when CLI and upstream versions differ')
