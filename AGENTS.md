@@ -14,7 +14,6 @@
 - Use the project's OpenSpec policy for substantial behavior, data, or architecture changes; do not require change artifacts for trivial edits.
 
 ## Design Context
-- For new frontend work or substantial visual changes, read /Users/koudai/Workspace/Projects/design-knowledge/design.md when accessible. Use it as directional guidance, not a fixed visual recipe.
 - Use design-taste-frontend when relevant to frontend design and review; adapt its methods to the task. User requests, project requirements, existing brands, and approved decisions take precedence.
 - Read design references and past examples only when relevant; preserve their context rather than treating them as universal rules.
 - Verify important UI changes in a real browser at desktop and mobile sizes when available.
