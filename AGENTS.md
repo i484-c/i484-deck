@@ -8,7 +8,8 @@
 ## Workflow
 - Use Plan -> Build -> Verify. For trivial changes, edit directly and run relevant checks.
 - Establish scope and success criteria before complex changes. Report checks run and remaining uncertainty.
-- When documentation and existing code conflict, follow the existing code's conventions and list every discrepancy discovered in the final response.
+- Respect useful existing conventions, but do not preserve inefficient or harmful patterns solely because they exist. Within the authorized task scope, refactor, replace, or simplify them when justified by evidence and expected benefits; preserve intended behavior unless a change is authorized, protect user data, and verify affected behavior.
+- When documentation and code disagree about requirements, behavior, or safety, investigate the discrepancy instead of automatically treating either as correct. Resolve it from available evidence, ask about consequential unresolved decisions, and report all discovered discrepancies in the final response.
 - For large implementations whose direction is not yet settled, use the grilling skill to ask only about consequential unresolved decisions; investigate available facts and do not repeat settled decisions.
 - Use the project's OpenSpec policy for substantial behavior, data, or architecture changes; do not require change artifacts for trivial edits.
 
@@ -19,7 +20,7 @@
 - Verify important UI changes in a real browser at desktop and mobile sizes when available.
 
 ## Skills and Tools
-- Use specialist skills selectively for their expertise; the agent owns the overall workflow.
+- Use specialist skills selectively for their expertise; the agent owns the overall workflow. Follow applicable higher-priority instructions and explicit user requests, respect project-specific requirements and decisions, and adapt skill guidance to the task. Skill guidance does not override explicit user requests or higher-priority instructions.
 - Prefer existing lint, type checks, tests, and browser tools. Preserve Ultracite and yomiyasu as independent quality providers; run lint for substantial changes.
 - Use yomiyasu for Japanese documents, UI copy, and translations. Configure Ultracite appropriately for new JS/TS projects and respect existing project tooling.
 
