@@ -16,6 +16,7 @@
 ## Design Context
 - Use design-taste-frontend when relevant to frontend design and review; adapt its methods to the task. User requests, project requirements, existing brands, and approved decisions take precedence.
 - Read design references and past examples only when relevant; preserve their context rather than treating them as universal rules.
+- During design work, use learn-taste at a natural pause after roughly three meaningful design corrections, or when a substantial UI task reaches a stopping point. Treat the count as a guideline, not a strict conversation counter; do not interrupt ongoing work solely to count. Present reusable candidates together and record only approved decisions, unless the user has already authorized those specific changes. Keep project-specific decisions local, require explicit approval for global preferences, and prefer existing project documentation over creating a new DESIGN.md.
 - Verify important UI changes in a real browser at desktop and mobile sizes when available.
 
 ## Skills and Tools

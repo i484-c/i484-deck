@@ -120,6 +120,14 @@
       "path": "skills/openspec-archive-change",
       "installed_revision": "f80d860fc510ba4f51180c8ddde35b91b32de657",
       "requires_matching_openspec_cli": true
+    },
+    {
+      "name": "learn-taste",
+      "purpose": "Capture approved design corrections as contextual, project-scoped guidance",
+      "repository": "https://github.com/emilkowalski/skills",
+      "path": "skills/learn-taste",
+      "installed_revision": "f7ce8c02d6e3c8f0d980a44c57bcc41a40254349",
+      "notes": "Local adaptation enables contextual automatic use, avoids mandatory DESIGN.md and preserves user-approved scope; upstream MIT license included."
     }
   ]
 }
