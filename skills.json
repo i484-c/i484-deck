@@ -6,14 +6,14 @@
       "purpose": "Design and implement animation",
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/animate",
-      "installed_revision": null
+      "installed_revision": "4061b67b8d976a186aca118594f54b638c5f718a"
     },
     {
       "name": "animation-vocabulary",
       "purpose": "Identify animation terminology",
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/animation-vocabulary",
-      "installed_revision": null
+      "installed_revision": "4061b67b8d976a186aca118594f54b638c5f718a"
     },
     {
       "name": "chrome-extensions",
@@ -27,14 +27,15 @@
       "purpose": "Design and review frontend interfaces",
       "repository": "https://github.com/Leonxlnx/taste-skill",
       "path": "skills/taste-skill",
-      "installed_revision": null
+      "installed_revision": "f6b76575f949707b4e3c37cd86cb44b0b98643e8",
+      "notes": "Upstream 2.5.1 with Claude-specific Stop hook omitted for the shared environment; VERSION and README are local provenance files."
     },
     {
       "name": "grilling",
       "purpose": "Stress-test consequential decisions",
       "repository": "https://github.com/mattpocock/skills",
       "path": "skills/productivity/grilling",
-      "installed_revision": null
+      "installed_revision": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d"
     },
     {
       "name": "modern-web-guidance",
@@ -48,29 +49,29 @@
       "purpose": "Review animation quality",
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/review-animations",
-      "installed_revision": null
+      "installed_revision": "4061b67b8d976a186aca118594f54b638c5f718a"
     },
     {
       "name": "stack-diagram",
       "purpose": "Create stack and architecture diagrams",
       "repository": "https://github.com/caru-ini/stack-diagram",
       "path": "skills/stack-diagram",
-      "installed_revision": "1ed53e3e9525364ae5d82e0430f2bb3f7ef4c838"
+      "installed_revision": "978d15140b09240e3a99d4d11b3e9dcdf4879038"
     },
     {
       "name": "ultracite",
       "purpose": "Guide Ultracite lint and format usage",
       "repository": "https://github.com/haydenbleasel/ultracite",
       "path": "skills/ultracite",
-      "installed_revision": null,
-      "notes": "Locally adapted to preserve project lint choices."
+      "installed_revision": "cfa365be0a5446943faa1c23ecc244c788df36cc",
+      "notes": "Latest upstream with local guidance preserving existing project tooling and backend choice."
     },
     {
       "name": "yomiyasu",
       "purpose": "Refine Japanese writing",
       "repository": "https://github.com/nanaism/yomiyasu",
       "path": "skills/yomiyasu",
-      "installed_revision": null
+      "installed_revision": "db78b9bc5e868549b517a037df7a4d1c93edac23"
     }
   ]
 }
