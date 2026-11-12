@@ -1,7 +1,7 @@
 # Shared skills
 
 The inventory in `skills.json` is the single list of shared skills for the
-configuration checker and periodic upstream check. Each entry records its
+configuration checker and periodic upstream update. Each entry records its
 purpose, upstream repository, repository path and installed revision where
 known. A null revision means the installed upstream revision was not recorded;
 it must not be assumed to match the latest version. Verify repository paths
