@@ -1,7 +1,23 @@
-# Shared skill provenance
+# Shared skills
 
-| Skill | Source | Installed revision | Location |
-| --- | --- | --- | --- |
-| stack-diagram | https://github.com/caru-ini/stack-diagram | 1ed53e3e9525364ae5d82e0430f2bb3f7ef4c838 | ~/.agents/skills/stack-diagram |
+The inventory in `skills.json` is the single list of shared skills for the
+configuration checker and periodic update workflow. Each entry records its
+purpose, upstream repository, repository path and installed revision where
+known. A null revision means the installed upstream revision was not recorded;
+it must not be assumed to match the latest version. Verify repository paths
+and ownership before applying an update.
 
-The upstream skill and font licenses are preserved in the installed directory. Fetching logos uses network access; public gallery submission requires explicit user authorization. The skill files are managed outside this repository.
+Skills are installed under `~/.agents/skills/`; their files are managed outside
+this repository. Preserve upstream licenses and attribution, project-specific
+lint choices, local adaptations and additional files when updating. Compare all
+files, not only `SKILL.md`. Do not overwrite a locally modified skill blindly.
+Keep a recoverable backup before changing an installed skill; verify references,
+relevant scripts and agent configuration afterwards. Record the verified
+installed revision in `skills.json`. If the original version or the safety of a
+merge cannot be established, report the uncertainty and leave that skill intact.
+
+Run `python3 check_environment.py` to verify registered skill files and
+Antigravity's allowlist. This is a configuration check, not proof of runtime
+skill activation. Modern Web Guidance invokes an independently updated CLI via
+`npx`; the skill revision does not pin the CLI version. Its usage telemetry is
+controlled separately by the upstream CLI.

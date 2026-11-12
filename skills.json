@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "name": "animate",
+      "purpose": "Design and implement animation",
+      "repository": "https://github.com/emilkowalski/skills",
+      "path": "skills/animate",
+      "installed_revision": null
+    },
+    {
+      "name": "animation-vocabulary",
+      "purpose": "Identify animation terminology",
+      "repository": "https://github.com/emilkowalski/skills",
+      "path": "skills/animation-vocabulary",
+      "installed_revision": null
+    },
+    {
+      "name": "chrome-extensions",
+      "purpose": "Develop and publish Chrome extensions",
+      "repository": "https://github.com/GoogleChrome/modern-web-guidance",
+      "path": "skills/chrome-extensions",
+      "installed_revision": "4dd968349e54ca45a05dd5c818fb035c9054b022"
+    },
+    {
+      "name": "design-taste-frontend",
+      "purpose": "Design and review frontend interfaces",
+      "repository": "https://github.com/Leonxlnx/taste-skill",
+      "path": "skills/taste-skill",
+      "installed_revision": null
+    },
+    {
+      "name": "grilling",
+      "purpose": "Stress-test consequential decisions",
+      "repository": "https://github.com/mattpocock/skills",
+      "path": "skills/productivity/grilling",
+      "installed_revision": null
+    },
+    {
+      "name": "modern-web-guidance",
+      "purpose": "Search current web platform guidance",
+      "repository": "https://github.com/GoogleChrome/modern-web-guidance",
+      "path": "skills/modern-web-guidance",
+      "installed_revision": "4dd968349e54ca45a05dd5c818fb035c9054b022"
+    },
+    {
+      "name": "review-animations",
+      "purpose": "Review animation quality",
+      "repository": "https://github.com/emilkowalski/skills",
+      "path": "skills/review-animations",
+      "installed_revision": null
+    },
+    {
+      "name": "stack-diagram",
+      "purpose": "Create stack and architecture diagrams",
+      "repository": "https://github.com/caru-ini/stack-diagram",
+      "path": "skills/stack-diagram",
+      "installed_revision": "1ed53e3e9525364ae5d82e0430f2bb3f7ef4c838"
+    },
+    {
+      "name": "ultracite",
+      "purpose": "Guide Ultracite lint and format usage",
+      "repository": "https://github.com/haydenbleasel/ultracite",
+      "path": "skills/ultracite",
+      "installed_revision": null,
+      "notes": "Locally adapted to preserve project lint choices."
+    },
+    {
+      "name": "yomiyasu",
+      "purpose": "Refine Japanese writing",
+      "repository": "https://github.com/nanaism/yomiyasu",
+      "path": "skills/yomiyasu",
+      "installed_revision": null
+    }
+  ]
+}
