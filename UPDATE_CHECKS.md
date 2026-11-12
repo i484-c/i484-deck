@@ -27,8 +27,3 @@ changes only shared skill directories and the inventory; it does not alter
 project lint configurations, MCP settings, or credentials. It does not commit
 or push changes. Codex, Antigravity and DSH may need a new session to load
 updated skills.
-
-OpenSpec workflow skills are tied to the installed OpenSpec CLI. If their
-upstream version differs from `~/.local/bin/openspec --version`, automatic
-replacement is held and a notification is requested for manual review. This
-check does not update the CLI or project-local OpenSpec files.

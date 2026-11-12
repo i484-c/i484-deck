@@ -74,54 +74,6 @@
       "installed_revision": "db78b9bc5e868549b517a037df7a4d1c93edac23"
     },
     {
-      "name": "openspec-propose",
-      "purpose": "OpenSpec workflow: propose",
-      "repository": "https://github.com/Fission-AI/OpenSpec",
-      "path": "skills/openspec-propose",
-      "installed_revision": "f80d860fc510ba4f51180c8ddde35b91b32de657",
-      "requires_matching_openspec_cli": true
-    },
-    {
-      "name": "openspec-explore",
-      "purpose": "OpenSpec workflow: explore",
-      "repository": "https://github.com/Fission-AI/OpenSpec",
-      "path": "skills/openspec-explore",
-      "installed_revision": "f80d860fc510ba4f51180c8ddde35b91b32de657",
-      "requires_matching_openspec_cli": true
-    },
-    {
-      "name": "openspec-apply-change",
-      "purpose": "OpenSpec workflow: apply-change",
-      "repository": "https://github.com/Fission-AI/OpenSpec",
-      "path": "skills/openspec-apply-change",
-      "installed_revision": "f80d860fc510ba4f51180c8ddde35b91b32de657",
-      "requires_matching_openspec_cli": true
-    },
-    {
-      "name": "openspec-update-change",
-      "purpose": "OpenSpec workflow: update-change",
-      "repository": "https://github.com/Fission-AI/OpenSpec",
-      "path": "skills/openspec-update-change",
-      "installed_revision": "f80d860fc510ba4f51180c8ddde35b91b32de657",
-      "requires_matching_openspec_cli": true
-    },
-    {
-      "name": "openspec-sync-specs",
-      "purpose": "OpenSpec workflow: sync-specs",
-      "repository": "https://github.com/Fission-AI/OpenSpec",
-      "path": "skills/openspec-sync-specs",
-      "installed_revision": "f80d860fc510ba4f51180c8ddde35b91b32de657",
-      "requires_matching_openspec_cli": true
-    },
-    {
-      "name": "openspec-archive-change",
-      "purpose": "OpenSpec workflow: archive-change",
-      "repository": "https://github.com/Fission-AI/OpenSpec",
-      "path": "skills/openspec-archive-change",
-      "installed_revision": "f80d860fc510ba4f51180c8ddde35b91b32de657",
-      "requires_matching_openspec_cli": true
-    },
-    {
       "name": "learn-taste",
       "purpose": "Capture approved design corrections as contextual, project-scoped guidance",
       "repository": "https://github.com/emilkowalski/skills",

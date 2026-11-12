@@ -6,12 +6,10 @@
 - Keep changes focused and documentation proportionate. Protect uncommitted work.
 
 ## Workflow
-- Use Plan -> Build -> Verify. For trivial changes, edit directly and run relevant checks.
 - Establish scope and success criteria before complex changes. Report checks run and remaining uncertainty.
 - Respect useful existing conventions, but do not preserve inefficient or harmful patterns solely because they exist. Within the authorized task scope, refactor, replace, or simplify them when justified by evidence and expected benefits; preserve intended behavior unless a change is authorized, protect user data, and verify affected behavior.
 - When documentation and code disagree about requirements, behavior, or safety, investigate the discrepancy instead of automatically treating either as correct. Resolve it from available evidence, ask about consequential unresolved decisions, and report all discovered discrepancies in the final response.
 - For large implementations whose direction is not yet settled, use the grilling skill to ask only about consequential unresolved decisions; investigate available facts and do not repeat settled decisions.
-- Use the project's OpenSpec policy for substantial behavior, data, or architecture changes; do not require change artifacts for trivial edits.
 
 ## Design Context
 - Use design-taste-frontend when relevant to frontend design and review; adapt its methods to the task. User requests, project requirements, existing brands, and approved decisions take precedence.

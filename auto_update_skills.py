@@ -26,20 +26,6 @@ BACKUPS = HOME / '.agents/skill-backups/automatic'
 PERIOD = 3 * 24 * 60 * 60
 
 
-class OpenSpecVersionMismatch(Exception):
-    pass
-
-
-def verify_openspec_version(repo, revision):
-    package = json.loads(git(['show', revision + ':package.json'], cwd=repo))
-    executable = HOME / '.local/bin/openspec'
-    if not executable.is_file():
-        raise OpenSpecVersionMismatch('OpenSpec CLI not found; manual review required')
-    cli = subprocess.run([str(executable), '--version'], capture_output=True, text=True, timeout=15, check=True).stdout.strip()
-    if cli != package.get('version'):
-        raise OpenSpecVersionMismatch('OpenSpec CLI ' + cli + ' differs from upstream ' + str(package.get('version')) + '; manual review required')
-
-
 def git(args, cwd=None, data=None):
     result = subprocess.run(['git', '-c', 'core.hooksPath=/dev/null', *args], cwd=cwd,
                             input=data, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -226,8 +212,6 @@ def run(force=False):
                         if old_tree == new_tree:
                             status = 'Up to date (skill unchanged)'
                         else:
-                            if item.get('requires_matching_openspec_cli'):
-                                verify_openspec_version(checkout, head)
                             temp = work / ('skill-' + name)
                             temp.mkdir()
                             archive_skill(checkout, old, item['path'], temp / 'base')
@@ -283,9 +267,6 @@ def run(force=False):
                             changed = True
                             status = 'Updated ' + old[:8] + ' -> ' + head[:8]
                     lines.append('| ' + name + ' | ' + status + ' |')
-                except OpenSpecVersionMismatch as error:
-                    changed = True
-                    lines.append('| ' + str(name) + ' | Not updated: ' + str(error).replace('|', '/') + ' |')
                 except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError, tarfile.TarError) as error:
                     failed = True
                     lines.append('| ' + str(name) + ' | Not updated: ' + str(error).replace('|', '/') + ' |')
