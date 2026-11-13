@@ -45,7 +45,7 @@ Codex、Antigravity、DSHで使う共通のエージェント環境を記録す�
 
 | 用途 | 共通Skill |
 | --- | --- |
-| UIの設計・レビューと好みの記録 | `design-taste-frontend`、`learn-taste` |
+| UIの設計・レビューと好みの記録 | `design-taste-frontend`、`learn-taste`、`web-design-guidelines` |
 | アニメーションの制作・レビュー・用語 | `animate`、`review-animations`、`animation-vocabulary` |
 | 開発方針の検討 | `grilling` |
 | Web標準・ブラウザー・拡張機能 | `modern-web-guidance`、`playwright-cli`、`chrome-extensions` |

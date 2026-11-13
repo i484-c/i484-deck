@@ -87,6 +87,13 @@
       "repository": "https://github.com/microsoft/playwright-cli",
       "path": "skills/playwright-cli",
       "installed_revision": "b21724888b8100b05ef8dee3a92f2bb03bf4dcde"
+    },
+    {
+      "name": "web-design-guidelines",
+      "purpose": "Review UI code against web interface guidelines",
+      "repository": "https://github.com/vercel-labs/agent-skills",
+      "path": "skills/web-design-guidelines",
+      "installed_revision": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62"
     }
   ]
 }

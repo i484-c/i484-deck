@@ -18,7 +18,7 @@
 - Use design-taste-frontend when relevant to frontend design and review; adapt its methods to the task. User requests, project requirements, existing brands, and approved decisions take precedence.
 - Read design references and past examples only when relevant; preserve their context rather than treating them as universal rules.
 - During design work, use learn-taste at a natural pause after roughly three meaningful design corrections, or when a substantial UI task reaches a stopping point. Obtain the user's approval before recording preferences that apply across projects.
-- Verify important UI changes in a real browser at desktop and mobile sizes when available.
+- For important UI changes, use web-design-guidelines where relevant and verify the changed UI in a real browser at desktop and mobile sizes when available. Exercise important interaction states, using Playwright or another available browser tool.
 
 ## Skills and Tools
 - When using a skill, read its SKILL.md; if output is truncated, read the missing parts in smaller sections. Consult referenced material relevant to the task. Report checks not performed and distinguish what was actually done from what was not. When delegating, verify the reported scope of skill use before reporting it to the user.
