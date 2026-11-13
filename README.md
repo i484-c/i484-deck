@@ -43,6 +43,10 @@ Codex、Antigravity、DSHで使う共通のエージェント環境を記録す�
 
 ## Skillの役割
 
+![共通Skillの役割と関係図](docs/skills-map.png)
+
+図の矢印は組み合わせの例であり、必須の作業順序ではありません。例えば、`design-taste-frontend`で画面を設計し、必要に応じて`animate`で動きを実装した後、`playwright-cli`で表示や操作を確認できます。デザインの修正から得た好みは`learn-taste`で記録できます。[図のHTML版](docs/skills-map.html)も参照してください。
+
 | 用途 | 共通Skill |
 | --- | --- |
 | UIの設計・レビューと好みの記録 | `design-taste-frontend`、`learn-taste`、`web-design-guidelines` |
