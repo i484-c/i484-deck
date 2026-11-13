@@ -32,7 +32,7 @@
 
 1. `UPDATE_CHECKS.md` と `auto_update_skills.py` を確認します。現行MacはLaunchAgentがログイン時と1時間ごとに起動し、成功した確認から72時間が経過していれば更新を試みます。失敗後の再試行間隔は6時間以上です。
 2. 新しいMac用の `~/Library/LaunchAgents/local.shared-skill-updates.plist` を作成します。`Label` は `local.shared-skill-updates`、`ProgramArguments` は `/usr/bin/python3` と、このクローン内の `auto_update_skills.py` の絶対パスです。`RunAtLoad` は true、`StartInterval` は3600秒です。標準出力・標準エラーは `~/Library/Logs/` の書き込み可能なログに設定します。既存の同名設定があれば差分を確認します。
-3. 更新スクリプトはSkill一覧のハッシュと、各Skillの内容・権限のフィンガープリントを `~/Library/Application Support/SharedSkillUpdates/update-state.json` と照合します。新しいMacにはこの状態ファイルがないため、そのままでは更新を開始できません。復元したSkillと一覧を人が確認した後、現在の `auto_update_skills.py` の `snapshot()` と一覧のSHA-256から初期状態を作る必要があります。初期状態の作成手順は未自動化です。既存の状態ファイルを消したり、未確認のファイルを信頼済みにしたりしないでください。
+3. 更新スクリプトはSkill一覧のハッシュと、各Skillの内容・権限のフィンガープリントを `~/Library/Application Support/SharedSkillUpdates/update-state.json` と照合します。新しいMacにはこの状態ファイルがないため、そのままでは更新を開始できません。復元したSkillの内容、独自調整、ライセンスと一覧を人が確認した後、リポジトリで `python3 initialize_update_state.py --confirm-reviewed` を実行します。このコマンドは既存の状態ファイルを上書きしません。既存の状態ファイルを消したり、未確認のファイルを信頼済みにしたりしないでください。
 4. 初期状態を整えた後、利用者の許可した範囲でLaunchAgentを登録し、実行結果、レポートとmacOSの通知設定を確認します。確認できるまでは定期更新が有効だと報告しません。
 
 ## 6. 確認と報告

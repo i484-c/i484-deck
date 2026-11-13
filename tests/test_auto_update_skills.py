@@ -1,5 +1,7 @@
 import contextlib, hashlib, importlib.util, io, json, os, subprocess, tempfile
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 spec=importlib.util.spec_from_file_location('updater', str(Path(__file__).resolve().parents[1] / 'auto_update_skills.py'))
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 with tempfile.TemporaryDirectory() as td:
@@ -21,6 +23,14 @@ with tempfile.TemporaryDirectory() as td:
    args=list(args);args[-2]=str(source)
   return real_git(args,cwd,data)
  m.git=fake_git;m.notify=lambda:None
+ m.sync_skill_inventory.preflight=lambda root:'test-head'
+ m.sync_skill_inventory.publish=lambda root, head:None
+ real_run=m.subprocess.run
+ def fake_run(args, *a, **kw):
+  if len(args)>1 and str(args[1]).endswith('check_environment.py'):
+   return subprocess.CompletedProcess(args, 0, '', '')
+  return real_run(args, *a, **kw)
+ m.subprocess.run=fake_run
  with contextlib.redirect_stdout(io.StringIO()): result=m.run(force=True)
  assert result==0,(result,m.REPORT.read_text())
  assert 'Local guidance' in (local/'SKILL.md').read_text() and 'New line' in (local/'SKILL.md').read_text()

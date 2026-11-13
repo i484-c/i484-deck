@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 INVENTORY = ROOT / 'skills.json'
 STATE_DIR = Path.home() / 'Library/Application Support/SharedSkillUpdates'
 STATE = STATE_DIR / 'state.json'
-REPORT = STATE_DIR / 'report.md'
+REPORT = STATE_DIR / 'check-report.md'
 
 
 def fingerprint(repository, path, revision=None):

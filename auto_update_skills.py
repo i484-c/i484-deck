@@ -15,6 +15,8 @@ import tarfile
 import tempfile
 import urllib.parse
 
+import sync_skill_inventory
+
 ROOT = Path(__file__).resolve().parent
 HOME = Path.home()
 SKILLS = HOME / '.agents/skills'
@@ -177,6 +179,7 @@ def run(force=False):
         if not force and attempt and (now - datetime.datetime.fromisoformat(attempt)).total_seconds() < 6 * 60 * 60:
             print('Retry not due yet')
             return 0
+        sync_head = sync_skill_inventory.preflight(ROOT)
         inventory_bytes = INVENTORY.read_bytes()
         inventory_hash = hashlib.sha256(inventory_bytes).hexdigest()
         if state.get('inventory_hash') != inventory_hash:
@@ -270,6 +273,18 @@ def run(force=False):
                 except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError, tarfile.TarError) as error:
                     failed = True
                     lines.append('| ' + str(name) + ' | Not updated: ' + str(error).replace('|', '/') + ' |')
+        if changed and not failed:
+            try:
+                result = subprocess.run([sys.executable, str(ROOT / 'check_environment.py')], cwd=ROOT, capture_output=True, text=True, timeout=60)
+                if result.returncode:
+                    raise RuntimeError('environment validation failed; see check_environment.py')
+                sync_skill_inventory.publish(ROOT, sync_head)
+                lines.extend(['', 'GitHub: committed and pushed the updated skills.json.'])
+            except (RuntimeError, OSError, subprocess.SubprocessError) as error:
+                failed = True
+                lines.extend(['', 'GitHub synchronization failed: ' + str(error), 'Review the repository and report before resuming.'])
+        elif changed:
+            lines.extend(['', 'GitHub synchronization skipped because one or more skills failed.'])
         state['last_attempt'] = now.isoformat()
         save_json(STATE, state)
         lines += ['', 'Local changes or merge conflicts require manual review. Automatic backups are limited to two per skill.', '']

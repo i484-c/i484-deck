@@ -17,13 +17,12 @@ requires review.
 
 A backup is made before replacement. Only the newest two automatic backups per
 skill are kept under `~/.agents/skill-backups/automatic/`; other backups are not
-removed. The report is `~/Library/Application Support/SharedSkillUpdates/report.md`.
+removed. The automatic update report is `~/Library/Application Support/SharedSkillUpdates/report.md`. The separate read-only checker writes `check-report.md` in the same directory.
 A notification is requested if any skill is updated or an error occurs; actual
 presentation depends on macOS notification settings. Skills are third-party
 instructions and code; automatic updates do not constitute a security review.
 
 Run `python3 auto_update_skills.py --force` to check immediately. The script
 changes only shared skill directories and the inventory; it does not alter
-project lint configurations, MCP settings, or credentials. It does not commit
-or push changes. Codex, Antigravity and DSH may need a new session to load
+project lint configurations, MCP settings, or credentials. After all skill updates and the environment configuration check pass, it commits only `skills.json` and pushes to the configured `origin/main` of the private `ishibashi-c/i484-deck` repository. It stops if the repository is dirty, its local and remote histories differ, a skill update fails, or validation fails. If a commit or push fails, inspect the report and repository before resuming; a local commit or uncommitted inventory change may remain and requires manual resolution. Git hooks and branch protections remain active. The automated commit records revisions, not skill contents or a semantic review of local adaptations. Codex, Antigravity and DSH may need a new session to load
 updated skills.
