@@ -80,6 +80,13 @@
       "path": "skills/learn-taste",
       "installed_revision": "f7ce8c02d6e3c8f0d980a44c57bcc41a40254349",
       "notes": "Local adaptation enables contextual automatic use, avoids mandatory DESIGN.md and preserves user-approved scope; upstream MIT license included."
+    },
+    {
+      "name": "playwright-cli",
+      "purpose": "Automate browser interactions and test web applications",
+      "repository": "https://github.com/microsoft/playwright-cli",
+      "path": "skills/playwright-cli",
+      "installed_revision": "b21724888b8100b05ef8dee3a92f2bb03bf4dcde"
     }
   ]
 }
