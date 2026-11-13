@@ -9,6 +9,7 @@
 | `learn-taste` | `disable-model-invocation: true` を外し、約3回の意味のあるデザイン修正後や大きなUI作業の区切りでの利用をdescriptionと `Local use` に追加。候補は根拠と文脈を保ち、ユーザーが承認した内容のみ記録。既存の文書を優先し、新規 `DESIGN.md` は有用性と承認を条件とする。既存ルールが守られなかった場合も自動的に厳格化せず、根拠を調査する。`LICENSE` を追加 |
 | `animate`、`animation-vocabulary`、`review-animations`、`grilling` | `LICENSE` を追加。記録した上流ディレクトリ内の既存ファイルに内容差は見つからなかった |
 | `chrome-extensions`、`modern-web-guidance` | `LICENSE` と `UPSTREAM-README.md` を追加。記録した上流ディレクトリ内の既存ファイルに内容差は見つからなかった |
+| `security-audit` | 上流リポジトリのMITライセンスを追加。隔離要件を満たせない場合は対象コードを実行せず、未検証として報告する |
 | `stack-diagram`、`yomiyasu`、`playwright-cli` | 記録した上流ディレクトリとのファイル内容差は見つからなかった |
 
 この比較はファイル内容を対象とし、将来の上流の取得可能性や実行時の動作を保証するものではありません。上記の説明から独自調整を再実装した場合も、元ファイルとバイト単位で一致するとは限りません。ローカル追加の `README.md`、`VERSION`、`UPSTREAM-README.md` は移行元の情報記録です。必要に応じて導入元から出典とライセンスを確認して再作成してください。

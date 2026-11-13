@@ -94,6 +94,14 @@
       "repository": "https://github.com/vercel-labs/agent-skills",
       "path": "skills/web-design-guidelines",
       "installed_revision": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62"
+    },
+    {
+      "name": "security-audit",
+      "purpose": "Perform source-led security audits and record validation gaps",
+      "repository": "https://github.com/cloudflare/security-audit-skill",
+      "path": "skills/security-audit",
+      "installed_revision": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "notes": "Upstream MIT license added locally; target execution requires the upstream OS sandbox controls."
     }
   ]
 }

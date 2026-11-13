@@ -49,6 +49,7 @@ Codex、Antigravity、DSHで使う共通のエージェント環境を記録す�
 | アニメーションの制作・レビュー・用語 | `animate`、`review-animations`、`animation-vocabulary` |
 | 開発方針の検討 | `grilling` |
 | Web標準・ブラウザー・拡張機能 | `modern-web-guidance`、`playwright-cli`、`chrome-extensions` |
+| セキュリティ監査 | `security-audit` |
 | 品質・文章・構成図 | `ultracite`、`yomiyasu`、`stack-diagram` |
 
 一覧の追加・更新や個別のリビジョンは `skills.json` を正とします。Skillのファイルには独自調整があるため、移行する際は上流を取得した後に[独自調整](docs/skill-adjustments.md)を確認します。
