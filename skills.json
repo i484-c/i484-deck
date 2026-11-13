@@ -102,6 +102,14 @@
       "path": "skills/security-audit",
       "installed_revision": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
       "notes": "Upstream MIT license added locally; target execution requires the upstream OS sandbox controls."
+    },
+    {
+      "name": "hallmark",
+      "purpose": "Evaluate anti-slop frontend design and review",
+      "repository": "https://github.com/Nutlope/hallmark",
+      "path": "skills/hallmark",
+      "installed_revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "notes": "Trial alongside design-taste-frontend; user chooses the primary design skill. No persistent hook installed."
     }
   ]
 }

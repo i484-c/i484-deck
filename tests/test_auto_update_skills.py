@@ -1,6 +1,7 @@
 import contextlib, hashlib, importlib.util, io, json, os, subprocess, tempfile
 from pathlib import Path
 import sys
+import types
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 spec=importlib.util.spec_from_file_location('updater', str(Path(__file__).resolve().parents[1] / 'auto_update_skills.py'))
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
@@ -23,8 +24,8 @@ with tempfile.TemporaryDirectory() as td:
    args=list(args);args[-2]=str(source)
   return real_git(args,cwd,data)
  m.git=fake_git;m.notify=lambda:None
- m.sync_skill_inventory.preflight=lambda root:'test-head'
- m.sync_skill_inventory.publish=lambda root, head:None
+ m.sync_skill_inventory=types.SimpleNamespace(preflight=lambda root:'test-head', publish=lambda root, head:None)
+ m.subprocess=types.SimpleNamespace(**vars(subprocess))
  real_run=m.subprocess.run
  def fake_run(args, *a, **kw):
   if len(args)>1 and str(args[1]).endswith('check_environment.py'):
