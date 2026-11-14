@@ -1,10 +1,10 @@
 # Skillの独自調整
 
-2026年11月13日に、`skills.json` に記録されたリビジョンのSkillディレクトリと、このMacの共通Skillを比較した結果です。リビジョンは `skills.json` を参照してください。ここには調整方針を記し、Skill本体のコピーは置きません。復元時は導入元のライセンスと著作者表示を維持してください。
+`skills.json` に記録されたリビジョンのSkillディレクトリと、このMacの共通Skillとの差を記録しています。リビジョンは `skills.json` を参照してください。ここには調整方針を記し、Skill本体のコピーは置きません。復元時は導入元のライセンスと著作者表示を維持してください。
 
 | Skill | 記録済みの導入元との差 |
 | --- | --- |
-| `design-taste-frontend` | 上流の `skills/taste-skill` を別名で配置。`SKILL.md` のClaude専用 `hooks: Stop` ブロックを除去。ローカルに `LICENSE`、`README.md`、`VERSION` を追加 |
+| `impeccable` | 上流の `.agents/skills/impeccable` を配置。上流の `LICENSE` と `NOTICE.md` を追加。常駐Hookは導入せず、必要な機能をエージェントが選ぶ |
 | `ultracite` | `SKILL.md` のOxlint推奨表記を2か所から外し、既存のlint・パッケージマネージャー・バックエンドを尊重する `Local usage guidance` を追加。`init`、`upgrade`、`fix` の影響を先に確認する。`LICENSE` を追加 |
 | `learn-taste` | `disable-model-invocation: true` を外し、約3回の意味のあるデザイン修正後や大きなUI作業の区切りでの利用をdescriptionと `Local use` に追加。候補は根拠と文脈を保ち、ユーザーが承認した内容のみ記録。既存の文書を優先し、新規 `DESIGN.md` は有用性と承認を条件とする。既存ルールが守られなかった場合も自動的に厳格化せず、根拠を調査する。`LICENSE` を追加 |
 | `animate`、`animation-vocabulary`、`review-animations`、`grilling` | `LICENSE` を追加。記録した上流ディレクトリ内の既存ファイルに内容差は見つからなかった |

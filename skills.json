@@ -23,12 +23,12 @@
       "installed_revision": "4dd968349e54ca45a05dd5c818fb035c9054b022"
     },
     {
-      "name": "design-taste-frontend",
-      "purpose": "Design and review frontend interfaces",
-      "repository": "https://github.com/Leonxlnx/taste-skill",
-      "path": "skills/taste-skill",
-      "installed_revision": "f6b76575f949707b4e3c37cd86cb44b0b98643e8",
-      "notes": "Upstream 2.5.1 with Claude-specific Stop hook omitted for the shared environment; VERSION and README are local provenance files."
+      "name": "impeccable",
+      "purpose": "Selectively design, review, and refine UI",
+      "repository": "https://github.com/pbakaus/impeccable",
+      "path": ".agents/skills/impeccable",
+      "installed_revision": "61e73eebd34a845df0bfef463eb0d31ed4eab581",
+      "notes": "Full shared skill; upstream LICENSE and NOTICE added locally. No persistent design hook installed."
     },
     {
       "name": "grilling",
@@ -109,7 +109,7 @@
       "repository": "https://github.com/Nutlope/hallmark",
       "path": "skills/hallmark",
       "installed_revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
-      "notes": "Trial alongside design-taste-frontend; user chooses the primary design skill. No persistent hook installed."
+      "notes": "Trial design skill; use selectively according to user and project requirements. No persistent hook installed."
     }
   ]
 }

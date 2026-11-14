@@ -220,16 +220,6 @@ def run(force=False):
                             archive_skill(checkout, old, item['path'], temp / 'base')
                             archive_skill(checkout, head, item['path'], temp / 'latest')
                             merge_skill(temp / 'base', local, temp / 'latest', temp / 'merged')
-                            if name == 'design-taste-frontend':
-                                version_file = temp / 'merged/VERSION'
-                                old_text = (temp / 'base/SKILL.md').read_text()
-                                new_text = (temp / 'latest/SKILL.md').read_text()
-                                old_version = re.search(r'tasteskill\s+([0-9]+(?:\.[0-9]+)+)', old_text, re.I)
-                                new_version = re.search(r'tasteskill\s+([0-9]+(?:\.[0-9]+)+)', new_text, re.I)
-                                if version_file.exists():
-                                    if not old_version or not new_version or version_file.read_text().strip() != 'v' + old_version.group(1):
-                                        raise ValueError('custom VERSION needs manual review')
-                                    version_file.write_text('v' + new_version.group(1) + '\n')
                             validate_skill(temp / 'merged', name)
                             if snapshot(local) != state['fingerprints'][name] or hashlib.sha256(INVENTORY.read_bytes()).hexdigest() != inventory_hash:
                                 raise ValueError('files changed during update')

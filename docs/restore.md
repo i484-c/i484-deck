@@ -17,11 +17,12 @@
 
 ## 3. 共通Skill
 
-1. `skills.json` の各項目について、`repository`、`path`、`installed_revision` を確認します。記録されたリビジョンの上流から、該当するSkillディレクトリを `~/.agents/skills/<name>/` に配置します。`name` と上流ディレクトリ名が異なる場合があります。`design-taste-frontend` はその例です。
+1. `skills.json` の各項目について、`repository`、`path`、`installed_revision` を確認します。記録されたリビジョンの上流から、該当するSkillディレクトリを `~/.agents/skills/<name>/` に配置します。`name` と上流ディレクトリ名が異なる場合があります。
 2. 既存Skillがある場合はファイル全体の差を確認し、勝手に上書きしません。導入元のライセンスと著作者表示を含め、Skillが参照するファイルも揃えます。上流リビジョンが取得できない場合は未復元と報告します。
-3. [独自調整](skill-adjustments.md)を確認し、3件の変更を再現します。ローカルに追加されていた出典・ライセンス情報も確認します。この文書は調整の意図を記録したもので、ファイルの完全な複製ではありません。
+3. [独自調整](skill-adjustments.md)を確認し、記載された変更を再現します。ローカルに追加されていた出典・ライセンス情報も確認します。この文書は調整の意図を記録したもので、ファイルの完全な複製ではありません。
 4. `playwright-cli` はSkillと実行コマンドが別です。必要に応じて `@playwright/cli` と対応するブラウザーを導入し、実際のブラウザー操作で確認します。旧Macで確認したCLIは `0.1.24` です。`modern-web-guidance` は別途 `npx` でCLIを取得するため、SkillのリビジョンだけではCLIの版は固定されません。
 5. 比較中の `hallmark` でブラウザー検査を行う場合は、対応するNode.js、ChromeまたはChromium、および `puppeteer-core` が必要です。現行MacではNode.js 22とグローバルの `puppeteer-core` を使用しています。新しい環境では既存の依存関係を確認し、公式の手順を確認したうえで導入し、実際にブラウザー検査が動くか確かめてください。
+6. `impeccable` は上流の `LICENSE` と `NOTICE.md` もSkillディレクトリに置きます。Skillの導入とHookの有効化は別で、共通常駐Hookは設定していません。Live機能を使う際は、その時点の起動設定と権限を確認してください。
 
 ## 4. 各エージェントとの接続
 
