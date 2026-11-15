@@ -23,14 +23,6 @@
       "installed_revision": "4dd968349e54ca45a05dd5c818fb035c9054b022"
     },
     {
-      "name": "impeccable",
-      "purpose": "Selectively design, review, and refine UI",
-      "repository": "https://github.com/pbakaus/impeccable",
-      "path": ".agents/skills/impeccable",
-      "installed_revision": "2b86d9c07b97d4bed7de23583e1bd1e58dd2baae",
-      "notes": "Full shared skill; upstream LICENSE and NOTICE added locally. No persistent design hook installed."
-    },
-    {
       "name": "grilling",
       "purpose": "Stress-test consequential decisions",
       "repository": "https://github.com/mattpocock/skills",

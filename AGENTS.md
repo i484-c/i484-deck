@@ -15,8 +15,7 @@
 ## Design Context
 - For personal products with Japanese UI, introduce BudouX for natural phrase-based line breaks, especially headings and prominent copy. For existing products, apply it when working on the relevant UI after checking compatibility and existing line-break handling; avoid blanket processing of all text. Respect project requirements and verify responsive rendering and accessibility.
 - For new personal React products, prefer Base UI when UI primitives are needed. Respect existing project choices, user instructions, and project-specific requirements; do not add React solely to use Base UI.
-- Use impeccable selectively for UI design, implementation, review, and refinement when appropriate to the task. Verify findings against the actual interface; user requests, project requirements, existing brands, and approved decisions take precedence. Do not require its project documents or run every workflow by default.
-- Prefer impeccable for overall UI critique and refinement; select Emil's relevant skills for motion, interaction details, and animation review when appropriate.
+- Select relevant skills for UI design and review, motion, and interaction details when appropriate; verify findings against the actual interface. User requests, project requirements, existing brands, and approved decisions take precedence.
 - Read design references and past examples only when relevant; preserve their context rather than treating them as universal rules.
 - During design work, use learn-taste at a natural pause after roughly three meaningful design corrections, or when a substantial UI task reaches a stopping point. Obtain the user's approval before recording preferences that apply across projects.
 - For important UI changes, use web-design-guidelines where relevant and verify the changed UI in a real browser at desktop and mobile sizes when available. Exercise important interaction states, using Playwright or another available browser tool.

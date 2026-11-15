@@ -43,7 +43,7 @@ flowchart TD
 | 更新状態 | `~/Library/Application Support/SharedSkillUpdates/`。導入済みファイルの照合情報やレポートを保持する |
 | プロジェクト固有情報 | 各プロジェクトの指示、Skill、技術選定、MCP・権限設定など。必要なものを共通設定に移さない |
 
-現在の共通指示は、UI作業での `impeccable` と `learn-taste`、日本語UIでのBudouX、新規個人React製品でのBase UI、プロジェクト固有の `AGENTS.md` などの方針を定めています。詳細は [AGENTS.md](../AGENTS.md) を参照してください。
+現在の共通指示は、UI作業に合うSkillと `learn-taste`、日本語UIでのBudouX、新規個人React製品でのBase UI、プロジェクト固有の `AGENTS.md` などの方針を定めています。詳細は [AGENTS.md](../AGENTS.md) を参照してください。
 
 ## Gitと持ち運び
 

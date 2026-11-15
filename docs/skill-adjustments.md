@@ -4,7 +4,6 @@
 
 | Skill | 記録済みの導入元との差 |
 | --- | --- |
-| `impeccable` | 上流の `.agents/skills/impeccable` を配置。上流の `LICENSE` と `NOTICE.md` を追加。常駐Hookは導入せず、必要な機能をエージェントが選ぶ |
 | `ultracite` | `SKILL.md` のOxlint推奨表記を2か所から外し、既存のlint・パッケージマネージャー・バックエンドを尊重する `Local usage guidance` を追加。`init`、`upgrade`、`fix` の影響を先に確認する。`LICENSE` を追加 |
 | `learn-taste` | `disable-model-invocation: true` を外し、約3回の意味のあるデザイン修正後や大きなUI作業の区切りでの利用をdescriptionと `Local use` に追加。候補は根拠と文脈を保ち、ユーザーが承認した内容のみ記録。既存の文書を優先し、新規 `DESIGN.md` は有用性と承認を条件とする。既存ルールが守られなかった場合も自動的に厳格化せず、根拠を調査する。`LICENSE` を追加 |
 | Emilの全Skill | 上流リポジトリの `LICENSE` を追加。`learn-taste` と `review-animations` の調整は個別に確認する |
