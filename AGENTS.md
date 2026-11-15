@@ -7,6 +7,7 @@
 
 ## Workflow
 - Establish scope and success criteria before complex changes. Report checks run and remaining uncertainty.
+- When fixing a problem, investigate its cause in proportion to its impact and use available evidence to address it. Prefer a coherent solution over accumulating special cases or workarounds; preserve necessary validation, error handling, and intended behavior. Verify the affected behavior and report any unconfirmed cause or temporary workaround.
 - Respect useful existing conventions, but do not preserve inefficient or harmful patterns solely because they exist. Within the authorized task scope, refactor, replace, or simplify them when justified by evidence and expected benefits; preserve intended behavior unless a change is authorized, protect user data, and verify affected behavior.
 - When documentation and code disagree about requirements, behavior, or safety, investigate the discrepancy instead of automatically treating either as correct. Resolve it from available evidence, ask about consequential unresolved decisions, and report all discovered discrepancies in the final response.
 - For large implementations whose direction is not yet settled, use the grilling skill to ask only about consequential unresolved decisions; investigate available facts and do not repeat settled decisions.
