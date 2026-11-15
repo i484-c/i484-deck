@@ -27,6 +27,7 @@
 - Consider available Emil and Matt Pocock skills for matching tasks without waiting to be named. Select only those that add relevant expertise; use broad prototypes, audits, retrospectives, setup, and other substantial workflows when their purpose and scope fit the request. Availability does not guarantee automatic invocation across agents.
 - Report research, reviews, and retrospectives in conversation by default. Do not create ADRs, glossaries, specifications, reports, or wiki pages solely because a skill requests them. Create durable project guidance when the project-instruction policy above applies; otherwise record information only when requested or clearly useful under project requirements, preferring existing locations. Creating issues or other external records requires applicable authorization.
 - Prefer existing lint, type checks, tests, and browser tools. Preserve Ultracite and yomiyasu as independent quality providers; run lint for substantial changes.
+- After code changes, run the project's appropriate lint for the scope and size of the change. Fix findings caused by the change and rerun the relevant check. Distinguish verified pre-existing findings from unresolved or unattributed findings; report skipped checks and reasons. Inspect the scope before running broad autofixes, and stop and report if repeated attempts do not resolve the issue.
 - Use yomiyasu for Japanese documents, UI copy, and translations. Configure Ultracite appropriately for new JS/TS projects and respect existing project tooling.
 
 ## Safety and Operations
