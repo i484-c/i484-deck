@@ -96,12 +96,12 @@
       "notes": "Upstream MIT license added locally; target execution requires the upstream OS sandbox controls."
     },
     {
-      "name": "hallmark",
-      "purpose": "Evaluate anti-slop frontend design and review",
-      "repository": "https://github.com/Nutlope/hallmark",
-      "path": "skills/hallmark",
-      "installed_revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
-      "notes": "Trial design skill; use selectively according to user and project requirements. No persistent hook installed."
+      "name": "impeccable",
+      "purpose": "Selectively design, review, and refine UI",
+      "repository": "https://github.com/pbakaus/impeccable",
+      "path": ".agents/skills/impeccable",
+      "installed_revision": "2b86d9c07b97d4bed7de23583e1bd1e58dd2baae",
+      "notes": "Full shared skill; upstream LICENSE and NOTICE added locally. No persistent design hook installed."
     },
     {
       "name": "animate-expo",
