@@ -43,20 +43,82 @@ Codex、Antigravity、DSHで使う共通のエージェント環境を記録す�
 
 ## Skillの役割
 
-![共通Skillの役割と関係図](docs/skills-map.png)
+以下は共通環境に導入した46件です。用途に合うSkillを選び、すべてを毎回実行する必要はありません。UI全体の改善には `impeccable`、動きや操作感にはEmilのSkillを優先します。利用者の指示とプロジェクト固有の要件はSkillより優先します。
 
-図には比較中の `hallmark` はまだ含まれていません。図の矢印は組み合わせの例であり、必須の作業順序ではありません。例えば、`impeccable` で画面をレビューし、必要に応じて `animate` で動きを実装した後、`playwright-cli` で表示や操作を確認できます。デザインの修正から得た好みは `learn-taste` で記録できます。[図のHTML版](docs/skills-map.html)も参照してください。
+### UI・デザイン
 
-| 用途 | 共通Skill |
+| Skill | 達成したいこと |
 | --- | --- |
-| UIの設計・レビューと好みの記録 | `impeccable`、`hallmark`（比較中）、`learn-taste`、`web-design-guidelines` |
-| アニメーションの制作・レビュー・用語 | `animate`、`review-animations`、`animation-vocabulary` |
-| 開発方針の検討 | `grilling` |
-| Web標準・ブラウザー・拡張機能 | `modern-web-guidance`、`playwright-cli`、`chrome-extensions` |
-| セキュリティ監査 | `security-audit` |
-| 品質・文章・構成図 | `ultracite`、`yomiyasu`、`stack-diagram` |
+| `impeccable` | UI全体の構成、視覚的な品質、操作性を設計・レビュー・改善する |
+| `hallmark` | デザインの方向性や生成AIらしい表現を検討する。比較中 |
+| `learn-taste` | デザイン修正の理由を整理し、承認された好みを適切な範囲に記録する |
+| `web-design-guidelines` | UIコードをWeb Interface Guidelinesと照らして確認する |
+| `emil-design-eng` | ホバーや押下など、UIの細部と操作感を整える |
+| `apple-design` | Appleの設計思想を参考に操作感や画面を検討する |
+| `break-ui` | 長い文字、空データ、極端な数値などによる表示崩れを探す |
+| `mobile-native` | モバイルWebのタップ、画面端、入力などの操作感を改善する |
+| `pick-ui-library` | 要件に合うUIライブラリを選ぶ。既存のBase UI方針を尊重する |
+| `prototype` | 異なるUI案を作り、切り替えて比較する。Emil版 |
 
-一覧の追加・更新や個別のリビジョンは `skills.json` を正とします。Skillのファイルには独自調整があるため、移行する際は上流を取得した後に[独自調整](docs/skill-adjustments.md)を確認します。
+### 動き・インタラクション
+
+| Skill | 達成したいこと |
+| --- | --- |
+| `animate` | Web UIの動きを設計・実装する |
+| `animate-expo` | Expo・React Nativeの動きやジェスチャーを実装する |
+| `animation-performance` | アニメーションのカクつきや処理負荷を調べる |
+| `animation-vocabulary` | イメージに合う動きの用語を探す |
+| `choreograph` | 複数要素の動く順序や重なりを設計する |
+| `find-animation-opportunities` | 動きを加えると有効な場所を提案する |
+| `gestures` | ドラッグやスワイプなどの操作を実装する |
+| `improve-animations` | 動きを広く調査し、改善案と優先順位を示す |
+| `remove-animations` | 不要な動きを取り除き、操作を軽快にする |
+| `review-animations` | 既存の動きの品質と問題点をレビューする |
+
+### 開発・調査
+
+| Skill | 達成したいこと |
+| --- | --- |
+| `codebase-design` | モジュールの境界やインターフェースを検討する |
+| `diagnosing-bugs` | 難しい不具合や性能低下の原因を調べる |
+| `code-review` | 変更を要件やプロジェクトの基準に照らしてレビューする |
+| `improve-codebase-architecture` | コード構造の改善候補を調査する |
+| `tdd` | 選択した作業でテスト駆動開発を進める |
+| `pr` | 変更内容と検証結果が伝わるPR本文を書く |
+| `retro` | 作業を振り返り、エージェント環境の改善候補を提示する |
+| `grilling` | 重要な計画や判断を質問で深掘りする |
+| `chief-of-staff` | 目的に合う長期作業の調整を支援する。開発中 |
+| `setup-ts-deep-modules` | 必要に応じてTypeScriptのモジュール境界を整備する。開発中 |
+| `setup-pre-commit` | 依頼に応じてコミット前のチェックを設定する |
+| `ultracite` | プロジェクトのlint・整形設定を尊重しながら品質を確認する |
+| `security-audit` | コードを中心にセキュリティ上の問題を調査する |
+| `write-swift` | Swiftのコード設計、並行処理、性能などを検討する |
+
+### Web・ツール
+
+| Skill | 達成したいこと |
+| --- | --- |
+| `modern-web-guidance` | 最新のWeb標準やブラウザー実装を調べる |
+| `playwright-cli` | ブラウザーを操作し、画面と操作を確認する |
+| `chrome-extensions` | Chrome拡張機能を設計・開発する |
+| `ask-sonner` | ReactのSonner通知を導入・調整する |
+| `wizard` | 人間が行う必要のある設定操作を案内する |
+| `stack-diagram` | システムや技術スタックの構成を図にする |
+
+### 対話・文章
+
+| Skill | 達成したいこと |
+| --- | --- |
+| `teach` | 作業環境やプロジェクトの文脈に沿って概念を説明する |
+| `wait-what` | 伝わらなかった説明を組み立て直す |
+| `writing-for-agents` | エージェントが使う指示やSkillを書く |
+| `handoff` | 必要なときに作業内容を別のエージェントへ引き継ぐ |
+| `to-questionnaire` | 判断に必要な質問票を作る |
+| `yomiyasu` | 日本語の文章を読みやすく整える |
+
+`prototype` はEmil版のみを導入しています。上流が明示的な呼び出しを前提とするSkillもあり、各エージェントで自動選択されることは保証されません。実際に使われたかは各セッションで確認します。旧[Skill関係図](docs/skills-map.html)は追加前の14件を示す参考資料です。
+
+導入元と個別のリビジョンは `skills.json` を参照してください。Skillのファイルには独自調整があるため、移行する際は上流を取得した後に[独自調整](docs/skill-adjustments.md)を確認します。
 
 ## 構成の確認
 

@@ -7,7 +7,13 @@
 | `impeccable` | 上流の `.agents/skills/impeccable` を配置。上流の `LICENSE` と `NOTICE.md` を追加。常駐Hookは導入せず、必要な機能をエージェントが選ぶ |
 | `ultracite` | `SKILL.md` のOxlint推奨表記を2か所から外し、既存のlint・パッケージマネージャー・バックエンドを尊重する `Local usage guidance` を追加。`init`、`upgrade`、`fix` の影響を先に確認する。`LICENSE` を追加 |
 | `learn-taste` | `disable-model-invocation: true` を外し、約3回の意味のあるデザイン修正後や大きなUI作業の区切りでの利用をdescriptionと `Local use` に追加。候補は根拠と文脈を保ち、ユーザーが承認した内容のみ記録。既存の文書を優先し、新規 `DESIGN.md` は有用性と承認を条件とする。既存ルールが守られなかった場合も自動的に厳格化せず、根拠を調査する。`LICENSE` を追加 |
-| `animate`、`animation-vocabulary`、`review-animations`、`grilling` | `LICENSE` を追加。記録した上流ディレクトリ内の既存ファイルに内容差は見つからなかった |
+| Emilの全Skill | 上流リポジトリの `LICENSE` を追加。`learn-taste` と `review-animations` の調整は個別に確認する |
+| `review-animations` | 自動選択を許可するため、上流の `disable-model-invocation: true` を削除 |
+| Matt Pocockの全Skill | 上流リポジトリの `LICENSE` を追加。以下の個別調整を確認する |
+| `teach`、`wait-what` | 自動選択を許可するため、上流の `disable-model-invocation: true` と `agents/openai.yaml` の自動呼び出し禁止設定を削除 |
+| `code-review` | Issue管理先がない場合も依頼・差分・既存指示からレビューできるよう、ローカルの利用指針を追加 |
+| `improve-codebase-architecture` | 既存文書を必要に応じて使い、用語集やADRの新規作成を求めないローカルの利用指針を追加。`domain-modeling` は導入しない |
+| `chief-of-staff` | Wiki・Issue・定期実行・除外したSkillを必須にしないローカルの利用指針を追加。サブエージェントの利用は実行環境とユーザーの指示に従う |
 | `chrome-extensions`、`modern-web-guidance` | `LICENSE` と `UPSTREAM-README.md` を追加。記録した上流ディレクトリ内の既存ファイルに内容差は見つからなかった |
 | `security-audit` | 上流リポジトリのMITライセンスを追加。隔離要件を満たせない場合は対象コードを実行せず、未検証として報告する |
 | `stack-diagram`、`yomiyasu`、`playwright-cli` | 記録した上流ディレクトリとのファイル内容差は見つからなかった |
