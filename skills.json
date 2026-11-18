@@ -34,7 +34,7 @@
       "purpose": "Search current web platform guidance",
       "repository": "https://github.com/GoogleChrome/modern-web-guidance",
       "path": "skills/modern-web-guidance",
-      "installed_revision": "4dd968349e54ca45a05dd5c818fb035c9054b022"
+      "installed_revision": "64a6d708f5a43f2cd3fde5d4d7db3905ba1bdf65"
     },
     {
       "name": "review-animations",
@@ -48,14 +48,14 @@
       "purpose": "Create stack and architecture diagrams",
       "repository": "https://github.com/caru-ini/stack-diagram",
       "path": "skills/stack-diagram",
-      "installed_revision": "9175bde8449cc8f5390d6eb72ecc2e1f5bfe21f3"
+      "installed_revision": "da46c0e9fc5e293e0990324cb37c3e3e8d423cad"
     },
     {
       "name": "ultracite",
       "purpose": "Guide Ultracite lint and format usage",
       "repository": "https://github.com/haydenbleasel/ultracite",
       "path": "skills/ultracite",
-      "installed_revision": "943db54bde8bd34afd029f8f84ceddd1bb42ecdb",
+      "installed_revision": "60a164713b69595d6f71f84925abbc00a9d81a0f",
       "notes": "Latest upstream with local guidance preserving existing project tooling and backend choice."
     },
     {
@@ -63,7 +63,7 @@
       "purpose": "Refine Japanese writing",
       "repository": "https://github.com/nanaism/yomiyasu",
       "path": "skills/yomiyasu",
-      "installed_revision": "db78b9bc5e868549b517a037df7a4d1c93edac23"
+      "installed_revision": "3042154ee537c1b7093eefed00a97b40aae9446d"
     },
     {
       "name": "learn-taste",
@@ -100,7 +100,7 @@
       "purpose": "Selectively design, review, and refine UI",
       "repository": "https://github.com/pbakaus/impeccable",
       "path": ".agents/skills/impeccable",
-      "installed_revision": "2b86d9c07b97d4bed7de23583e1bd1e58dd2baae",
+      "installed_revision": "d41d9860b0094dcb68030657da63461212835aaa",
       "notes": "Full shared skill; upstream LICENSE and NOTICE added locally. No persistent design hook installed."
     },
     {
