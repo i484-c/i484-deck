@@ -319,6 +319,62 @@
       "repository": "https://github.com/mattpocock/skills",
       "path": "skills/in-progress/setup-ts-deep-modules",
       "installed_revision": "5863806dd4e15c63174bee4e7515a4256792ecfa"
+    },
+    {
+      "name": "gsap-core",
+      "purpose": "Implement GSAP core tweens and easing",
+      "repository": "https://github.com/greensock/gsap-skills",
+      "path": "skills/gsap-core",
+      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+    },
+    {
+      "name": "gsap-timeline",
+      "purpose": "Sequence GSAP animations with timelines",
+      "repository": "https://github.com/greensock/gsap-skills",
+      "path": "skills/gsap-timeline",
+      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+    },
+    {
+      "name": "gsap-scrolltrigger",
+      "purpose": "Build GSAP scroll-triggered animations",
+      "repository": "https://github.com/greensock/gsap-skills",
+      "path": "skills/gsap-scrolltrigger",
+      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+    },
+    {
+      "name": "gsap-plugins",
+      "purpose": "Use GSAP animation plugins",
+      "repository": "https://github.com/greensock/gsap-skills",
+      "path": "skills/gsap-plugins",
+      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+    },
+    {
+      "name": "gsap-utils",
+      "purpose": "Use GSAP utility methods",
+      "repository": "https://github.com/greensock/gsap-skills",
+      "path": "skills/gsap-utils",
+      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+    },
+    {
+      "name": "gsap-react",
+      "purpose": "Integrate GSAP with React",
+      "repository": "https://github.com/greensock/gsap-skills",
+      "path": "skills/gsap-react",
+      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+    },
+    {
+      "name": "gsap-performance",
+      "purpose": "Optimize GSAP animation performance",
+      "repository": "https://github.com/greensock/gsap-skills",
+      "path": "skills/gsap-performance",
+      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+    },
+    {
+      "name": "gsap-frameworks",
+      "purpose": "Integrate GSAP with Vue, Svelte and other frameworks",
+      "repository": "https://github.com/greensock/gsap-skills",
+      "path": "skills/gsap-frameworks",
+      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760"
     }
   ]
 }
