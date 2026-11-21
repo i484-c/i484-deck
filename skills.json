@@ -55,7 +55,7 @@
       "purpose": "Guide Ultracite lint and format usage",
       "repository": "https://github.com/haydenbleasel/ultracite",
       "path": "skills/ultracite",
-      "installed_revision": "60a164713b69595d6f71f84925abbc00a9d81a0f",
+      "installed_revision": "f18ebab6b4e708198a043b15c259b91a73e515e7",
       "notes": "Latest upstream with local guidance preserving existing project tooling and backend choice."
     },
     {
@@ -63,7 +63,7 @@
       "purpose": "Refine Japanese writing",
       "repository": "https://github.com/nanaism/yomiyasu",
       "path": "skills/yomiyasu",
-      "installed_revision": "3042154ee537c1b7093eefed00a97b40aae9446d"
+      "installed_revision": "c49d5f1bee91258e33e1febc3569c6c87be7669e"
     },
     {
       "name": "learn-taste",
@@ -78,14 +78,14 @@
       "purpose": "Automate browser interactions and test web applications",
       "repository": "https://github.com/microsoft/playwright-cli",
       "path": "skills/playwright-cli",
-      "installed_revision": "b21724888b8100b05ef8dee3a92f2bb03bf4dcde"
+      "installed_revision": "c872a33cec77fa03c28fa7c6d1ad99d15d04ce42"
     },
     {
       "name": "web-design-guidelines",
       "purpose": "Review UI code against web interface guidelines",
       "repository": "https://github.com/vercel-labs/agent-skills",
       "path": "skills/web-design-guidelines",
-      "installed_revision": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62"
+      "installed_revision": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
     },
     {
       "name": "security-audit",
@@ -100,7 +100,7 @@
       "purpose": "Selectively design, review, and refine UI",
       "repository": "https://github.com/pbakaus/impeccable",
       "path": ".agents/skills/impeccable",
-      "installed_revision": "d41d9860b0094dcb68030657da63461212835aaa",
+      "installed_revision": "b49177d32788f2dc585c42831d845dacf1ebed2c",
       "notes": "Full shared skill; upstream LICENSE and NOTICE added locally. No persistent design hook installed."
     },
     {
