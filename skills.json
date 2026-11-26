@@ -34,7 +34,7 @@
       "purpose": "Search current web platform guidance",
       "repository": "https://github.com/GoogleChrome/modern-web-guidance",
       "path": "skills/modern-web-guidance",
-      "installed_revision": "64a6d708f5a43f2cd3fde5d4d7db3905ba1bdf65"
+      "installed_revision": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f"
     },
     {
       "name": "review-animations",
@@ -48,7 +48,7 @@
       "purpose": "Create stack and architecture diagrams",
       "repository": "https://github.com/caru-ini/stack-diagram",
       "path": "skills/stack-diagram",
-      "installed_revision": "da46c0e9fc5e293e0990324cb37c3e3e8d423cad"
+      "installed_revision": "1b375941783ff0b1503b91afa079cdf59a966523"
     },
     {
       "name": "ultracite",
@@ -63,7 +63,7 @@
       "purpose": "Refine Japanese writing",
       "repository": "https://github.com/nanaism/yomiyasu",
       "path": "skills/yomiyasu",
-      "installed_revision": "c49d5f1bee91258e33e1febc3569c6c87be7669e"
+      "installed_revision": "fbd4e420fb71a6ba90f475898cf611ccb6a08cb2"
     },
     {
       "name": "learn-taste",
