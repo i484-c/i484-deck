@@ -18,7 +18,13 @@ try:
     inventory = json.loads((root / 'skills.json').read_text())
     items = inventory['skills']
     skills = [item['name'] for item in items]
-    if inventory['version'] != 1 or not skills or len(skills) != len(set(skills)) or any(not isinstance(name, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name) for name in skills):
+    if (
+        inventory['version'] != 1
+        or not skills
+        or len(skills) != len(set(skills))
+        or any(not isinstance(name, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name) for name in skills)
+        or any(item.get('update_policy', 'auto') not in ('auto', 'notify') for item in items)
+    ):
         raise ValueError('invalid inventory')
 except (OSError, ValueError, KeyError, TypeError) as error:
     print('FAIL skill inventory: ' + str(error))

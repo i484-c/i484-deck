@@ -3,9 +3,11 @@
 The inventory in `skills.json` is the single list of shared skills for the
 configuration checker and periodic upstream update. Each entry records its
 purpose, upstream repository, repository path and installed revision where
-known. A null revision means the installed upstream revision was not recorded;
-it must not be assumed to match the latest version. Verify repository paths
-and ownership before applying an update.
+known, plus an optional `update_policy` (`"auto"` by default, or `"notify"` to
+report upstream diffs without auto-applying). A null revision means the
+installed upstream revision was not recorded; it must not be assumed to match
+the latest version. Verify repository paths and ownership before applying an
+update.
 
 Skills are installed under `~/.agents/skills/`; their files are managed outside
 this repository. Preserve upstream licenses and attribution, project-specific

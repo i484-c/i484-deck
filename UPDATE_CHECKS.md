@@ -5,22 +5,29 @@ least 72 hours apart; after an error it retries no sooner than six hours later.
 The scheduler wakes hourly and at login to see whether a check is due. It does
 not contact GitHub when no check is due. The Mac must be logged in and online.
 
-`auto_update_skills.py` reads `skills.json` and retrieves each upstream Git
-revision without executing upstream scripts. It checks that the locally
-installed tree still matches the trusted fingerprint, merges the installed
-upstream base, local version and new upstream files, validates the result, then
-updates the local skill and recorded revision. The update preserves local
-customizations when the merge is unambiguous. Conflicts, unknown revisions,
-local changes after the trusted baseline, unsupported paths, and network errors
-are reported without overwriting the affected skill. A changed inventory also
-requires review.
+`auto_update_skills.py` reads `skills.json` and first checks each repository's
+`HEAD` via `git ls-remote`, cloning only when upstream `HEAD` differs from
+`installed_revision`. It retrieves each upstream Git revision without executing
+upstream scripts. Skills with `"update_policy": "notify"` (used for skills
+containing executable scripts or substantial local adaptations) record the
+available revision, compare URL, and changed files in the report without
+modifying local files or `skills.json`; run
+`python3 auto_update_skills.py --force --apply-notify` after reviewing the diff
+to apply them. Skills defaulting to `"auto"` verify that the locally installed
+tree still matches the trusted fingerprint, merge the installed upstream base,
+local version and new upstream files, validate the result, then update the
+local skill and recorded revision. The update preserves local customizations
+when the merge is unambiguous. Conflicts, unknown revisions, local changes after
+the trusted baseline, unsupported paths, and network errors are reported without
+overwriting the affected skill. A changed inventory also requires review.
 
 A backup is made before replacement. Only the newest two automatic backups per
 skill are kept under `~/.agents/skill-backups/automatic/`; other backups are not
-removed. The automatic update report is `~/Library/Application Support/SharedSkillUpdates/report.md`. The separate read-only checker writes `check-report.md` in the same directory.
-A notification is requested if any skill is updated or an error occurs; actual
-presentation depends on macOS notification settings. Skills are third-party
-instructions and code; automatic updates do not constitute a security review.
+removed. The automatic update report is `~/Library/Application Support/SharedSkillUpdates/report.md`, which includes changed-file summaries and compare URLs under `## Change details`. The separate read-only checker writes `check-report.md` in the same directory.
+A notification is requested if any skill is updated, has a `notify`-only update
+available, or an error occurs; actual presentation depends on macOS notification
+settings. Skills are third-party instructions and code; automatic updates do not
+constitute a security review.
 
 Run `python3 auto_update_skills.py --force` to check immediately. The script
 changes only shared skill directories and the inventory; it does not alter

@@ -63,6 +63,8 @@ def validate_item(item):
         raise ValueError('invalid skill path')
     if not re.fullmatch(r'[0-9a-f]{40}', item.get('installed_revision') or ''):
         raise ValueError('installed revision unknown')
+    if item.get('update_policy', 'auto') not in ('auto', 'notify'):
+        raise ValueError('invalid update_policy')
 
 
 def archive_skill(repo, rev, skill_path, destination):
@@ -154,6 +156,20 @@ def cleanup_backups(name):
         shutil.rmtree(old)
 
 
+def summarize_changes(repo, old, head, skill_path):
+    raw = git(['diff', '--name-status', old, head, '--', skill_path], cwd=repo).decode('utf-8', errors='replace')
+    prefix = skill_path.rstrip('/') + '/'
+    results = []
+    for line in raw.splitlines():
+        if not line.strip():
+            continue
+        parts = line.split('\t')
+        status = parts[0]
+        paths = [p[len(prefix):] if p.startswith(prefix) else p for p in parts[1:]]
+        results.append(status + ' ' + ' -> '.join(paths))
+    return results
+
+
 def notify():
     try:
         subprocess.run(['/usr/bin/osascript', '-e', 'display notification "Open the report for updated skills or issues." with title "Shared Skill Updates"'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
@@ -161,7 +177,7 @@ def notify():
         pass
 
 
-def run(force=False):
+def run(force=False, apply_notify=False):
     STATE_DIR.mkdir(parents=True, exist_ok=True, mode=0o700)
     with (STATE_DIR / 'update.lock').open('w') as lock:
         try:
@@ -194,9 +210,12 @@ def run(force=False):
         lines = ['# Shared skill update report', '', 'Checked: ' + now.astimezone().isoformat(timespec='seconds'), '', '| Skill | Result |', '| --- | --- |']
         changed = False
         failed = False
+        notified = False
+        change_summaries = []
         with tempfile.TemporaryDirectory(prefix='shared-skills-') as temporary:
             work = Path(temporary)
             clones = {}
+            remote_heads = {}
             for item in inventory['skills']:
                 name = item['name']
                 try:
@@ -205,66 +224,84 @@ def run(force=False):
                     if snapshot(local) != state.get('fingerprints', {}).get(name):
                         raise ValueError('local files changed since trusted baseline')
                     source = item['repository']
-                    if source not in clones:
-                        checkout = work / ('repo-' + str(len(clones)))
-                        git(['clone', '--quiet', '--no-checkout', '--filter=blob:none', '--depth=1', source, str(checkout)])
-                        clones[source] = checkout
-                    checkout = clones[source]
-                    head = git(['rev-parse', 'HEAD'], cwd=checkout).decode().strip()
+                    if source not in remote_heads:
+                        ls_lines = git(['ls-remote', source, 'HEAD']).decode().strip().splitlines()
+                        if not ls_lines:
+                            raise RuntimeError('remote HEAD not found')
+                        remote_heads[source] = ls_lines[0].split()[0]
+                    head = remote_heads[source]
                     old = item['installed_revision']
                     if head == old:
                         status = 'Up to date'
                     else:
-                        git(['fetch', '--quiet', '--depth=1', 'origin', old], cwd=checkout)
-                        old_tree = git(['rev-parse', old + ':' + item['path']], cwd=checkout).decode().strip()
-                        new_tree = git(['rev-parse', head + ':' + item['path']], cwd=checkout).decode().strip()
-                        if old_tree == new_tree:
-                            status = 'Up to date (skill unchanged)'
+                        if source not in clones:
+                            checkout = work / ('repo-' + str(len(clones)))
+                            git(['clone', '--quiet', '--no-checkout', '--filter=blob:none', '--depth=1', source, str(checkout)])
+                            clones[source] = checkout
+                        checkout = clones[source]
+                        head = git(['rev-parse', 'HEAD'], cwd=checkout).decode().strip()
+                        if head == old:
+                            status = 'Up to date'
                         else:
-                            temp = work / ('skill-' + name)
-                            temp.mkdir()
-                            archive_skill(checkout, old, item['path'], temp / 'base')
-                            archive_skill(checkout, head, item['path'], temp / 'latest')
-                            merge_skill(temp / 'base', local, temp / 'latest', temp / 'merged')
-                            validate_skill(temp / 'merged', name)
-                            if snapshot(local) != state['fingerprints'][name] or hashlib.sha256(INVENTORY.read_bytes()).hexdigest() != inventory_hash:
-                                raise ValueError('files changed during update')
-                            backup_dir = BACKUPS / name
-                            backup_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
-                            backup = backup_dir / now.strftime('%Y%m%dT%H%M%S.%f')
-                            staged = SKILLS / ('.' + name + '.update-' + str(os.getpid()))
-                            if backup.exists() or staged.exists():
-                                raise ValueError('staging path exists')
-                            shutil.copytree(temp / 'merged', staged)
-                            prior_inventory = INVENTORY.read_bytes()
-                            prior_state = json.loads(json.dumps(state))
-                            try:
-                                os.rename(local, backup)
-                                os.rename(staged, local)
-                                item['installed_revision'] = head
-                                state['fingerprints'][name] = snapshot(local)
-                                save_json(INVENTORY, inventory)
-                                inventory_hash = hashlib.sha256(INVENTORY.read_bytes()).hexdigest()
-                                state['inventory_hash'] = inventory_hash
-                                save_json(STATE, state)
-                            except BaseException:
-                                item['installed_revision'] = old
-                                state = prior_state
-                                if backup.exists():
-                                    if local.exists():
-                                        shutil.rmtree(local)
-                                    os.rename(backup, local)
-                                if staged.exists():
-                                    shutil.rmtree(staged)
-                                if INVENTORY.read_bytes() != prior_inventory:
-                                    temporary_inventory = INVENTORY.with_name(INVENTORY.name + '.rollback')
-                                    temporary_inventory.write_bytes(prior_inventory)
-                                    os.replace(temporary_inventory, INVENTORY)
-                                save_json(STATE, state)
-                                raise
-                            cleanup_backups(name)
-                            changed = True
-                            status = 'Updated ' + old[:8] + ' -> ' + head[:8]
+                            git(['fetch', '--quiet', '--depth=1', 'origin', old], cwd=checkout)
+                            old_tree = git(['rev-parse', old + ':' + item['path']], cwd=checkout).decode().strip()
+                            new_tree = git(['rev-parse', head + ':' + item['path']], cwd=checkout).decode().strip()
+                            if old_tree == new_tree:
+                                status = 'Up to date (skill unchanged)'
+                            else:
+                                diff_lines = summarize_changes(checkout, old, head, item['path'])
+                                compare_url = source + '/compare/' + old[:8] + '...' + head[:8]
+                                policy = item.get('update_policy', 'auto')
+                                if policy == 'notify' and not apply_notify:
+                                    notified = True
+                                    status = 'Update available (' + old[:8] + ' -> ' + head[:8] + '; notify only)'
+                                    change_summaries.append((name, 'notify', old[:8], head[:8], compare_url, diff_lines))
+                                else:
+                                    temp = work / ('skill-' + name)
+                                    temp.mkdir()
+                                    archive_skill(checkout, old, item['path'], temp / 'base')
+                                    archive_skill(checkout, head, item['path'], temp / 'latest')
+                                    merge_skill(temp / 'base', local, temp / 'latest', temp / 'merged')
+                                    validate_skill(temp / 'merged', name)
+                                    if snapshot(local) != state['fingerprints'][name] or hashlib.sha256(INVENTORY.read_bytes()).hexdigest() != inventory_hash:
+                                        raise ValueError('files changed during update')
+                                    backup_dir = BACKUPS / name
+                                    backup_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
+                                    backup = backup_dir / now.strftime('%Y%m%dT%H%M%S.%f')
+                                    staged = SKILLS / ('.' + name + '.update-' + str(os.getpid()))
+                                    if backup.exists() or staged.exists():
+                                        raise ValueError('staging path exists')
+                                    shutil.copytree(temp / 'merged', staged)
+                                    prior_inventory = INVENTORY.read_bytes()
+                                    prior_state = json.loads(json.dumps(state))
+                                    try:
+                                        os.rename(local, backup)
+                                        os.rename(staged, local)
+                                        item['installed_revision'] = head
+                                        state['fingerprints'][name] = snapshot(local)
+                                        save_json(INVENTORY, inventory)
+                                        inventory_hash = hashlib.sha256(INVENTORY.read_bytes()).hexdigest()
+                                        state['inventory_hash'] = inventory_hash
+                                        save_json(STATE, state)
+                                    except BaseException:
+                                        item['installed_revision'] = old
+                                        state = prior_state
+                                        if backup.exists():
+                                            if local.exists():
+                                                shutil.rmtree(local)
+                                            os.rename(backup, local)
+                                        if staged.exists():
+                                            shutil.rmtree(staged)
+                                        if INVENTORY.read_bytes() != prior_inventory:
+                                            temporary_inventory = INVENTORY.with_name(INVENTORY.name + '.rollback')
+                                            temporary_inventory.write_bytes(prior_inventory)
+                                            os.replace(temporary_inventory, INVENTORY)
+                                        save_json(STATE, state)
+                                        raise
+                                    cleanup_backups(name)
+                                    changed = True
+                                    status = 'Updated ' + old[:8] + ' -> ' + head[:8]
+                                    change_summaries.append((name, 'updated', old[:8], head[:8], compare_url, diff_lines))
                     lines.append('| ' + name + ' | ' + status + ' |')
                 except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError, tarfile.TarError) as error:
                     failed = True
@@ -284,12 +321,20 @@ def run(force=False):
                 lines.extend(['', 'GitHub synchronization failed: ' + str(error), 'Review the repository and report before resuming.'])
         state['last_attempt'] = now.isoformat()
         save_json(STATE, state)
+        if change_summaries:
+            lines.extend(['', '## Change details'])
+            for name, kind, old8, head8, compare_url, diff_lines in change_summaries:
+                lines.extend(['', '### ' + name + ' (' + kind + ': ' + old8 + ' -> ' + head8 + ')', '', 'Compare: ' + compare_url, ''])
+                for diff_line in diff_lines[:20]:
+                    lines.append('- ' + diff_line)
+                if len(diff_lines) > 20:
+                    lines.append('- ... (+' + str(len(diff_lines) - 20) + ' more)')
         lines += ['', 'Local changes or merge conflicts require manual review. Automatic backups are limited to two per skill.', '']
         REPORT.write_text('\n'.join(lines))
         if not failed:
             state['last_success'] = now.isoformat()
             save_json(STATE, state)
-        if changed or failed:
+        if changed or failed or notified:
             notify()
         print('\n'.join(lines))
         return 1 if failed else 0
@@ -297,7 +342,7 @@ def run(force=False):
 
 if __name__ == '__main__':
     try:
-        sys.exit(run(force='--force' in sys.argv))
+        sys.exit(run(force='--force' in sys.argv, apply_notify='--apply-notify' in sys.argv))
     except Exception as error:
         STATE_DIR.mkdir(parents=True, exist_ok=True, mode=0o700)
         REPORT.write_text('# Shared skill update report\n\nFailed: ' + str(error) + '\n')
