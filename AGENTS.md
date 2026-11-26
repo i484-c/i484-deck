@@ -16,7 +16,8 @@
 
 ## Design Context
 - Defaults for new personal projects (only when not already decided): CSS Modules + standard CSS with CSS custom properties for tokens; Base UI for React primitives (do not add React just for Base UI); BudouX for Japanese UI headings and prominent copy (check compatibility on existing apps; avoid blanket text wrapping; verify responsive rendering and accessibility).
-- UI work: prefer `impeccable` for overall design/review/refinement and Emil's skills for motion and interaction details; use GSAP skills only when GSAP is chosen. Verify critiques against the actual UI and use only task-appropriate workflows.
+- Typography: avoid defaulting reflexively to `Noto Sans JP` or `Inter`; choose typefaces intentionally for the product's character (checking `design-suji` fonts/references first), considering Japanese/Latin pairing, weights, tracking/leading, licensing, and loading cost.
+- UI work: prefer `impeccable` for overall design/review/refinement and `animate`, `emil-design-eng`, `review-animations`, and `ui-motion-hub` for motion and interaction details; use GSAP skills only when GSAP is chosen. Verify critiques against the actual UI and use only task-appropriate workflows.
 - Design references: when UI/visual tasks need inspiration, UI libraries, motion, or fonts, use the `design-suji` skill (progressive disclosure, license checks, `.gitignore`'d `design-suji.md` logging, explicit-request-only writes). Treat references as contextual, never universal rules.
 - Taste capture: use `learn-taste` after ~3 meaningful design corrections or at the end of a substantial UI task; obtain approval before recording cross-project rules.
 - UI verification: for important UI changes, apply `web-design-guidelines` where relevant and inspect desktop/mobile viewports and key interaction states in a real browser (e.g., Playwright + screenshots when layout verification is warranted).
