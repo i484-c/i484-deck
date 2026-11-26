@@ -20,7 +20,8 @@
 1. `skills.json` の各項目について、`repository`、`path`、`installed_revision` を確認します。記録されたリビジョンの上流から、該当するSkillディレクトリを `~/.agents/skills/<name>/` に配置します。`name` と上流ディレクトリ名が異なる場合があります。
 2. 既存Skillがある場合はファイル全体の差を確認し、勝手に上書きしません。導入元のライセンスと著作者表示を含め、Skillが参照するファイルも揃えます。上流リビジョンが取得できない場合は未復元と報告します。
 3. [独自調整](skill-adjustments.md)を確認し、記載された変更を再現します。ローカルに追加されていた出典・ライセンス情報も確認します。この文書は調整の意図を記録したもので、ファイルの完全な複製ではありません。
-4. `playwright-cli` はSkillと実行コマンドが別です。必要に応じて `@playwright/cli` と対応するブラウザーを導入し、実際のブラウザー操作で確認します。旧Macで確認したCLIは `0.1.24` です。`modern-web-guidance` は別途 `npx` でCLIを取得するため、SkillのリビジョンだけではCLIの版は固定されません。
+4. `"update_policy": "local"` の3件（`design-suji`、`ui-motion-hub`、`specialty-tools-hub`）は上流リポジトリがないローカルSkillのため、[SKILLS.md](../SKILLS.md) と [独自調整](skill-adjustments.md) に沿って配置します。`"hub"` が設定された25件には `disable-model-invocation: true` を付与し、対象ハブの誘導表と一致していることを `python3 check_environment.py`（`OK hub routing`）で確認します。
+5. `playwright-cli` はSkillと実行コマンドが別です。必要に応じて `@playwright/cli` と対応するブラウザーを導入し、実際のブラウザー操作で確認します。旧Macで確認したCLIは `0.1.24` です。`modern-web-guidance` は別途 `npx` でCLIを取得するため、SkillのリビジョンだけではCLIの版は固定されません。
 
 ## 4. 各エージェントとの接続
 

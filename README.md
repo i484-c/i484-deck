@@ -20,6 +20,9 @@ Codex、Antigravity、DSHで使う共通のエージェント環境を記録す�
 
 - 共通の指示は一つにまとめ、各エージェントから参照します。Codexなどの設定ファイルを別々に編集しません。
 - 共通Skillは `~/.agents/skills/` に置きます。`skills.json` はその一覧と導入元を記録します。
+- 常時コンテキスト負荷を抑えつつスキル名指定なしで自動発火させるため、2層構成を採用しています。日常横断で使うコア21件（`design-suji` 含む）とローカルハブ2本（`ui-motion-hub`、`specialty-tools-hub`）の計23件だけを常時自動起動とし、特定技術・派生系の25件には `disable-model-invocation: true` を付けてハブ経由で自動読み込みします（明示呼び出し専用8件と合わせて計56件）。
+- 今後ハブ配下に新しいSkillを追加する場合は、子Skillに `disable-model-invocation: true` を付け、対象ハブの `SKILL.md` と `skills.json` の `"hub"` を更新したうえで `check_environment.py` で整合性を検証します（手順は [SKILLS.md](SKILLS.md) を参照）。
+- 定期更新では `skills.json` の `update_policy`（既定 `auto`／差分通知のみ `notify`／ローカル管理 `local`）により更新方針を分けています。実行スクリプトや大きな独自調整を含むSkillは無検査適用せず、`report.md` の差分サマリーを確認してから `--apply-notify` で反映します。
 - エージェントは各プロジェクトから起動できます。リポジトリ固有の `AGENTS.md`、技術選定、MCPや権限設定は必要に応じて各環境に残します。
 - Skillは必要な場面で選びます。共通指示、利用者の依頼、プロジェクトの要件を優先し、Skillだけに作業全体を任せません。
 - 環境設計を変更したら、関係する文書や一覧を更新し、確認済みの変更をこのリポジトリにコミット・プッシュします。認証情報や関係のない変更は含めません。
@@ -31,11 +34,11 @@ Codex、Antigravity、DSHで使う共通のエージェント環境を記録す�
 | ファイル | 役割 |
 | --- | --- |
 | `AGENTS.md` | 共通指示の編集元。各エージェント用のリンクから参照する |
-| `skills.json` | 共通Skillの名前、用途、導入元、導入元内のパス、確認済みリビジョン |
+| `skills.json` | 共通Skillの名前、用途、導入元、導入元内のパス、確認済みリビジョン、`update_policy`（`auto` / `notify` / `local`）、`hub` の紐づけ |
 | `docs/` | 構成図、復元手順、Skillの独自調整 |
-| `check_environment.py` | 指示ファイルのリンク、Skillファイル、Antigravityの設定を確認する |
+| `check_environment.py` | 指示ファイルのリンク、Skillファイル、ハブの整合性、Antigravityの設定を確認する |
 | `check_skill_updates.py` | Skillの導入元を確認する |
-| `auto_update_skills.py` | 条件を満たしたSkillを定期更新する |
+| `auto_update_skills.py` | `ls-remote` で更新有無を事前確認し、`update_policy` に基づき定期更新と差分サマリー出力を行う |
 | `UPDATE_CHECKS.md` | macOSでの更新間隔、競合時の扱い、確認先 |
 | `evaluation.md` | エージェントの実行時確認に使う項目 |
 
