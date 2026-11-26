@@ -13,7 +13,9 @@ containing executable scripts or substantial local adaptations) record the
 available revision, compare URL, and changed files in the report without
 modifying local files or `skills.json`; run
 `python3 auto_update_skills.py --force --apply-notify` after reviewing the diff
-to apply them. Skills defaulting to `"auto"` verify that the locally installed
+to apply them. Skills with `"update_policy": "local"` have no upstream repository; the
+updater validates their `SKILL.md` frontmatter locally and skips upstream checks.
+Skills defaulting to `"auto"` verify that the locally installed
 tree still matches the trusted fingerprint, merge the installed upstream base,
 local version and new upstream files, validate the result, then update the
 local skill and recorded revision. The update preserves local customizations

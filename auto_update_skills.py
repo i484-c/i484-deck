@@ -53,18 +53,22 @@ def snapshot(directory):
 
 
 def validate_item(item):
-    name, path = item['name'], item['path']
-    source = urllib.parse.urlparse(item['repository'])
+    name = item['name']
     if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name):
         raise ValueError('invalid skill name')
+    policy = item.get('update_policy', 'auto')
+    if policy not in ('auto', 'notify', 'local'):
+        raise ValueError('invalid update_policy')
+    if policy == 'local':
+        return
+    path = item['path']
+    source = urllib.parse.urlparse(item['repository'])
     if source.scheme != 'https' or source.netloc != 'github.com' or len(source.path.strip('/').split('/')) != 2 or source.query or source.fragment:
         raise ValueError('unsupported source')
     if PurePosixPath(path).is_absolute() or '..' in PurePosixPath(path).parts:
         raise ValueError('invalid skill path')
     if not re.fullmatch(r'[0-9a-f]{40}', item.get('installed_revision') or ''):
         raise ValueError('installed revision unknown')
-    if item.get('update_policy', 'auto') not in ('auto', 'notify'):
-        raise ValueError('invalid update_policy')
 
 
 def archive_skill(repo, rev, skill_path, destination):
@@ -221,6 +225,10 @@ def run(force=False, apply_notify=False):
                 try:
                     validate_item(item)
                     local = SKILLS / name
+                    if item.get('update_policy', 'auto') == 'local':
+                        validate_skill(local, name)
+                        lines.append('| ' + name + ' | Local skill (managed locally) |')
+                        continue
                     if snapshot(local) != state.get('fingerprints', {}).get(name):
                         raise ValueError('local files changed since trusted baseline')
                     source = item['repository']

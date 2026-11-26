@@ -165,3 +165,20 @@ with tempfile.TemporaryDirectory() as td:
  assert json.loads(m.INVENTORY.read_text())['skills'][0]['installed_revision']==head
  assert '## Change details' in report2 and 'updated:' in report2
  print('PASS: apply_notify applies reviewed notify skill update')
+with tempfile.TemporaryDirectory() as td:
+ root=Path(td)
+ m.ROOT=root;m.INVENTORY=root/'skills.json';m.SKILLS=root/'local';m.SKILLS.mkdir();m.STATE_DIR=root/'state';m.STATE_DIR.mkdir();m.STATE=m.STATE_DIR/'update-state.json';m.REPORT=m.STATE_DIR/'report.md';m.BACKUPS=root/'backups'
+ loc=m.SKILLS/'my-local';loc.mkdir();(loc/'SKILL.md').write_text('---\nname: my-local\ndescription: local skill\n---\n\nbody\n')
+ inventory={'version':1,'skills':[{'name':'my-local','repository':None,'path':None,'installed_revision':None,'update_policy':'local'}]}
+ m.INVENTORY.write_text(json.dumps(inventory))
+ m.STATE.write_text(json.dumps({'inventory_hash':hashlib.sha256(m.INVENTORY.read_bytes()).hexdigest(),'fingerprints':{}}))
+ git_calls=[]
+ def no_git(args,cwd=None,data=None):
+  git_calls.append(args)
+  raise AssertionError('unexpected git call for local skill')
+ m.git=no_git;m.notify=lambda:None;m.save_json=real_save
+ m.sync_skill_inventory=types.SimpleNamespace(preflight=lambda root:'test-head', publish=lambda root, h:None)
+ with contextlib.redirect_stdout(io.StringIO()): res=m.run(force=True)
+ assert res==0 and len(git_calls)==0
+ assert '| my-local | Local skill (managed locally) |' in m.REPORT.read_text()
+ print('PASS: local skill is validated locally without upstream git calls')

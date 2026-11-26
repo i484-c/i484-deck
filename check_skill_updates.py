@@ -52,6 +52,9 @@ def main():
     failed = False
     for item in items:
         name = item['name']
+        if item.get('update_policy', 'auto') == 'local':
+            lines.append('| ' + name + ' | Local skill (no upstream) |')
+            continue
         try:
             remote = fingerprint(item['repository'], item['path'])
             installed = item.get('installed_revision')

@@ -384,6 +384,14 @@
       "repository": "https://github.com/greensock/gsap-skills",
       "path": "skills/gsap-frameworks",
       "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+    },
+    {
+      "name": "design-suji",
+      "purpose": "Query and log personal design references via design-suji MCP or CLI",
+      "repository": null,
+      "path": null,
+      "installed_revision": null,
+      "update_policy": "local"
     }
   ]
 }
