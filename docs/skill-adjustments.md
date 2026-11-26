@@ -4,7 +4,8 @@
 
 | Skill | 記録済みの導入元との差 |
 | --- | --- |
-| GSAPの8 Skill | 上流の `LICENSE` を追加。descriptionをGSAPに関係する作業に絞り、`gsap-core`、`gsap-react`、`gsap-scrolltrigger` の無条件のGSAP推奨を、要件と既存の技術選定を尊重する方針に調整 |
+| GSAPの8 Skill | 上流の `LICENSE` を追加。descriptionをGSAPに関係する作業に絞り、`gsap-core`、`gsap-react`、`gsap-scrolltrigger` の無条件のGSAP推奨を、要件と既存の技術選定を尊重する方針に調整。`ui-motion-hub` 経由で自動起動するため `disable-model-invocation: true` を追加 |
+| ハブ配下の25 Skill | 常時コンテキスト負荷を抑えつつ名前指定なしで自動発火させるため、ローカルの `disable-model-invocation: true` を追加し、`ui-motion-hub`（Emil派生10件＋GSAP 8件）または `specialty-tools-hub`（`chrome-extensions`, `animate-expo`, `write-swift`, `ask-sonner`, `stack-diagram`, `wizard`, `setup-pre-commit`）から自動読み込みする |
 | `impeccable` | 上流の `.agents/skills/impeccable` を配置。上流の `LICENSE` と `NOTICE.md` を追加。常駐Hookは導入せず、必要な機能をエージェントが選ぶ |
 | `ultracite` | `SKILL.md` のOxlint推奨表記を2か所から外し、既存のlint・パッケージマネージャー・バックエンドを尊重する `Local usage guidance` を追加。`init`、`upgrade`、`fix` の影響を先に確認する。`LICENSE` を追加 |
 | `learn-taste` | `disable-model-invocation: true` を外し、約3回の意味のあるデザイン修正後や大きなUI作業の区切りでの利用をdescriptionと `Local use` に追加。候補は根拠と文脈を保ち、ユーザーが承認した内容のみ記録。既存の文書を優先し、新規 `DESIGN.md` は有用性と承認を条件とする。既存ルールが守られなかった場合も自動的に厳格化せず、根拠を調査する。`LICENSE` を追加 |

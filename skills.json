@@ -13,14 +13,16 @@
       "purpose": "Identify animation terminology",
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/animation-vocabulary",
-      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b"
+      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
+      "hub": "ui-motion-hub"
     },
     {
       "name": "chrome-extensions",
       "purpose": "Develop and publish Chrome extensions",
       "repository": "https://github.com/GoogleChrome/modern-web-guidance",
       "path": "skills/chrome-extensions",
-      "installed_revision": "4dd968349e54ca45a05dd5c818fb035c9054b022"
+      "installed_revision": "4dd968349e54ca45a05dd5c818fb035c9054b022",
+      "hub": "specialty-tools-hub"
     },
     {
       "name": "grilling",
@@ -49,7 +51,8 @@
       "repository": "https://github.com/caru-ini/stack-diagram",
       "path": "skills/stack-diagram",
       "installed_revision": "1b375941783ff0b1503b91afa079cdf59a966523",
-      "update_policy": "notify"
+      "update_policy": "notify",
+      "hub": "specialty-tools-hub"
     },
     {
       "name": "ultracite",
@@ -114,42 +117,48 @@
       "purpose": "Animate React Native and Expo interfaces",
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/animate-expo",
-      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b"
+      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
+      "hub": "specialty-tools-hub"
     },
     {
       "name": "animation-performance",
       "purpose": "Diagnose and improve web motion performance",
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/animation-performance",
-      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b"
+      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
+      "hub": "ui-motion-hub"
     },
     {
       "name": "apple-design",
       "purpose": "Apply Apple-inspired interaction design",
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/apple-design",
-      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b"
+      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
+      "hub": "ui-motion-hub"
     },
     {
       "name": "ask-sonner",
       "purpose": "Use and troubleshoot Sonner notifications",
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/ask-sonner",
-      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b"
+      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
+      "hub": "specialty-tools-hub"
     },
     {
       "name": "break-ui",
       "purpose": "Find UI edge-case rendering failures",
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/break-ui",
-      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b"
+      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
+      "hub": "ui-motion-hub"
     },
     {
       "name": "choreograph",
       "purpose": "Coordinate multiple animated elements",
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/choreograph",
-      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b"
+      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
+      "hub": "ui-motion-hub"
     },
     {
       "name": "emil-design-eng",
@@ -163,28 +172,32 @@
       "purpose": "Identify useful motion opportunities",
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/find-animation-opportunities",
-      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b"
+      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
+      "hub": "ui-motion-hub"
     },
     {
       "name": "gestures",
       "purpose": "Implement responsive gesture interactions",
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/gestures",
-      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b"
+      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
+      "hub": "ui-motion-hub"
     },
     {
       "name": "improve-animations",
       "purpose": "Audit motion and plan improvements",
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/improve-animations",
-      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b"
+      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
+      "hub": "ui-motion-hub"
     },
     {
       "name": "mobile-native",
       "purpose": "Improve mobile web interaction quality",
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/mobile-native",
-      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b"
+      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
+      "hub": "ui-motion-hub"
     },
     {
       "name": "pick-ui-library",
@@ -205,14 +218,16 @@
       "purpose": "Remove unnecessary motion",
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/remove-animations",
-      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b"
+      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
+      "hub": "ui-motion-hub"
     },
     {
       "name": "write-swift",
       "purpose": "Design and write modern Swift",
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/write-swift",
-      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b"
+      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
+      "hub": "specialty-tools-hub"
     },
     {
       "name": "code-review",
@@ -270,7 +285,8 @@
       "repository": "https://github.com/mattpocock/skills",
       "path": "skills/engineering/wizard",
       "installed_revision": "5863806dd4e15c63174bee4e7515a4256792ecfa",
-      "update_policy": "notify"
+      "update_policy": "notify",
+      "hub": "specialty-tools-hub"
     },
     {
       "name": "teach",
@@ -312,7 +328,8 @@
       "purpose": "Set up requested pre-commit checks",
       "repository": "https://github.com/mattpocock/skills",
       "path": "skills/misc/setup-pre-commit",
-      "installed_revision": "5863806dd4e15c63174bee4e7515a4256792ecfa"
+      "installed_revision": "5863806dd4e15c63174bee4e7515a4256792ecfa",
+      "hub": "specialty-tools-hub"
     },
     {
       "name": "chief-of-staff",
@@ -334,60 +351,84 @@
       "purpose": "Implement GSAP core tweens and easing",
       "repository": "https://github.com/greensock/gsap-skills",
       "path": "skills/gsap-core",
-      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "hub": "ui-motion-hub"
     },
     {
       "name": "gsap-timeline",
       "purpose": "Sequence GSAP animations with timelines",
       "repository": "https://github.com/greensock/gsap-skills",
       "path": "skills/gsap-timeline",
-      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "hub": "ui-motion-hub"
     },
     {
       "name": "gsap-scrolltrigger",
       "purpose": "Build GSAP scroll-triggered animations",
       "repository": "https://github.com/greensock/gsap-skills",
       "path": "skills/gsap-scrolltrigger",
-      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "hub": "ui-motion-hub"
     },
     {
       "name": "gsap-plugins",
       "purpose": "Use GSAP animation plugins",
       "repository": "https://github.com/greensock/gsap-skills",
       "path": "skills/gsap-plugins",
-      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "hub": "ui-motion-hub"
     },
     {
       "name": "gsap-utils",
       "purpose": "Use GSAP utility methods",
       "repository": "https://github.com/greensock/gsap-skills",
       "path": "skills/gsap-utils",
-      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "hub": "ui-motion-hub"
     },
     {
       "name": "gsap-react",
       "purpose": "Integrate GSAP with React",
       "repository": "https://github.com/greensock/gsap-skills",
       "path": "skills/gsap-react",
-      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "hub": "ui-motion-hub"
     },
     {
       "name": "gsap-performance",
       "purpose": "Optimize GSAP animation performance",
       "repository": "https://github.com/greensock/gsap-skills",
       "path": "skills/gsap-performance",
-      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "hub": "ui-motion-hub"
     },
     {
       "name": "gsap-frameworks",
       "purpose": "Integrate GSAP with Vue, Svelte and other frameworks",
       "repository": "https://github.com/greensock/gsap-skills",
       "path": "skills/gsap-frameworks",
-      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+      "installed_revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "hub": "ui-motion-hub"
     },
     {
       "name": "design-suji",
       "purpose": "Query and log personal design references via design-suji MCP or CLI",
+      "repository": null,
+      "path": null,
+      "installed_revision": null,
+      "update_policy": "local"
+    },
+    {
+      "name": "ui-motion-hub",
+      "purpose": "Route UI motion, mobile feel, gestures, edge-case UI testing, and GSAP tasks to specialized skills",
+      "repository": null,
+      "path": null,
+      "installed_revision": null,
+      "update_policy": "local"
+    },
+    {
+      "name": "specialty-tools-hub",
+      "purpose": "Route Chrome extensions, Expo, Swift, Sonner, diagrams, wizards, and pre-commit setup to specialized skills",
       "repository": null,
       "path": null,
       "installed_revision": null,

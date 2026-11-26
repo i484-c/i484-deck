@@ -56,6 +56,8 @@ def validate_item(item):
     name = item['name']
     if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name):
         raise ValueError('invalid skill name')
+    if 'hub' in item and (not isinstance(item['hub'], str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', item['hub'])):
+        raise ValueError('invalid hub')
     policy = item.get('update_policy', 'auto')
     if policy not in ('auto', 'notify', 'local'):
         raise ValueError('invalid update_policy')

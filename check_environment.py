@@ -24,6 +24,7 @@ try:
         or len(skills) != len(set(skills))
         or any(not isinstance(name, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name) for name in skills)
         or any(item.get('update_policy', 'auto') not in ('auto', 'notify', 'local') for item in items)
+        or any('hub' in item and (not isinstance(item['hub'], str) or item['hub'] not in skills or item['hub'] == item['name']) for item in items)
     ):
         raise ValueError('invalid inventory')
 except (OSError, ValueError, KeyError, TypeError) as error:
@@ -37,6 +38,29 @@ for name in skills:
         errors.append(name)
 
 shared = home / '.agents/skills'
+hub_errors = []
+for item in items:
+    hub = item.get('hub')
+    if not hub:
+        continue
+    name = item['name']
+    child_path = shared / name / 'SKILL.md'
+    hub_path = shared / hub / 'SKILL.md'
+    if not child_path.is_file() or not hub_path.is_file():
+        hub_errors.append(name + '->' + hub + ' (missing file)')
+        continue
+    child_text = child_path.read_text(encoding='utf-8', errors='replace')
+    m = re.match(r'^---\n(.*?)\n---\n', child_text, re.S)
+    if not m or not re.search(r'^disable-model-invocation:\s*true\b', m.group(1), re.M):
+        hub_errors.append(name + ' (missing disable-model-invocation: true)')
+    hub_text = hub_path.read_text(encoding='utf-8', errors='replace')
+    if f'~/.agents/skills/{name}/SKILL.md' not in hub_text:
+        hub_errors.append(name + ' (not listed in ' + hub + ')')
+if hub_errors:
+    print('FAIL hub routing: ' + '; '.join(hub_errors))
+    errors.extend(hub_errors)
+else:
+    print('OK hub routing')
 if shared.is_dir():
     unlisted = sorted(p.name for p in shared.iterdir() if p.is_dir() and (p / 'SKILL.md').is_file() and p.name not in skills)
     if unlisted:

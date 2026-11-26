@@ -23,7 +23,6 @@
 
 ## Skills and Tools
 - Skill execution: read the full `SKILL.md` (in chunks if truncated) and required/relevant references and anti-patterns before substantive work. Adapt specialist skills selectively; you own the workflow. At handoff, separate references read and checks passed from skipped steps and reasons; verify delegated skill reports before relaying.
-- Proactively consider relevant Emil and Matt Pocock skills when their expertise fits; use heavy workflows (prototypes, audits, retros, setup) only when scope warrants.
 - Report research, reviews, and retrospectives in conversation by default. Do not create ADRs, specs, glossaries, or wiki pages solely because a skill asks; creating issues or external records requires authorization.
 - Quality checks: prefer existing lint, type checks, tests, and browser tools; preserve `ultracite` and `yomiyasu` as independent providers. Run appropriate lint after substantial code changes, fix findings introduced by your edits, and re-run; separate verified pre-existing issues from unresolved ones, check scope before broad autofixes, and stop if retries stall.
 - Use `yomiyasu` for substantial Japanese documents, public/UI copy, and translations (skip for trivial edits or code/config). Configure `ultracite` for new JS/TS projects while respecting existing tooling.

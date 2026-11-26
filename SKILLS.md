@@ -2,12 +2,19 @@
 
 The inventory in `skills.json` is the single list of shared skills for the
 configuration checker and periodic upstream update. Each entry records its purpose, upstream repository, repository path and
-installed revision where known, plus an optional `update_policy` (`"auto"` by
+installed revision where known, plus optional `update_policy` (`"auto"` by
 default, `"notify"` to report upstream diffs without auto-applying, or `"local"`
-for locally authored skills with no upstream repository). A null revision means the
+for locally authored skills with no upstream repository) and `hub` (the local
+router hub skill that automatically loads a `disable-model-invocation: true`
+child skill). A null revision means the
 installed upstream revision was not recorded; it must not be assumed to match
 the latest version. Verify repository paths and ownership before applying an
 update.
+
+### Adding a skill to a hub
+1. Add `disable-model-invocation: true` to `~/.agents/skills/<name>/SKILL.md`.
+2. Add a routing table row in the target hub (`ui-motion-hub` or `specialty-tools-hub`) pointing to `~/.agents/skills/<name>/SKILL.md`.
+3. Set `"hub": "<hub-name>"` on the skill's entry in `skills.json` and run `python3 check_environment.py`.
 
 Skills are installed under `~/.agents/skills/`; their files are managed outside
 this repository. Preserve upstream licenses and attribution, project-specific
