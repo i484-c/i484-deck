@@ -52,6 +52,14 @@ class SynchronizationTest(unittest.TestCase):
         self.assertEqual((self.repo / 'other').read_text(), 'user work')
         self.assertEqual(self.git(self.repo, 'rev-parse', 'HEAD'), head)
 
+    def test_staged_skills_json_is_rejected(self):
+        head = sync.preflight(self.repo)
+        (self.repo / 'skills.json').write_text('{"version": 2}\n')
+        self.git(self.repo, 'add', 'skills.json')
+        with self.assertRaisesRegex(RuntimeError, 'index changed'):
+            sync.publish(self.repo, head)
+        self.assertEqual(self.git(self.repo, 'rev-parse', 'HEAD'), head)
+
     def test_unexpected_push_destination_stops(self):
         self.git(self.repo, 'remote', 'set-url', '--push', 'origin', str(self.root / 'other.git'))
         with self.assertRaisesRegex(RuntimeError, 'unexpected GitHub remote'):

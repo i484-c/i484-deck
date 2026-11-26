@@ -65,3 +65,58 @@ with tempfile.TemporaryDirectory() as td:
  else:raise AssertionError('conflict not detected')
  assert (root/'local/a').read_text()=='a\nlocal\nz\n'
  print('PASS: conflicting changes are rejected without altering local file')
+with tempfile.TemporaryDirectory() as td:
+ root=Path(td);source=root/'source';source.mkdir()
+ def cmd(*args): return subprocess.check_output(['git',*args],cwd=source,stderr=subprocess.DEVNULL,text=True).strip()
+ cmd('init','-q');cmd('config','user.name','Test');cmd('config','user.email','test@example.invalid')
+ for s in ('example','broken'):
+  (source/'skills'/s).mkdir(parents=True)
+  (source/'skills'/s/'SKILL.md').write_text(f'---\nname: {s}\ndescription: test\n---\n\nv1\n')
+ cmd('add','.');cmd('commit','-qm','base');base=cmd('rev-parse','HEAD')
+ for s in ('example','broken'):
+  (source/'skills'/s/'SKILL.md').write_text(f'---\nname: {s}\ndescription: test\n---\n\nv2\n')
+ cmd('add','.');cmd('commit','-qm','latest');head=cmd('rev-parse','HEAD')
+ m.ROOT=root;m.INVENTORY=root/'skills.json';m.SKILLS=root/'local';m.SKILLS.mkdir();m.STATE_DIR=root/'state';m.STATE_DIR.mkdir();m.STATE=m.STATE_DIR/'update-state.json';m.REPORT=m.STATE_DIR/'report.md';m.BACKUPS=root/'backups'
+ ex_local=m.SKILLS/'example';ex_local.mkdir();(ex_local/'SKILL.md').write_text('---\nname: example\ndescription: test\n---\n\nv1\n')
+ br_local=m.SKILLS/'broken';br_local.mkdir();(br_local/'SKILL.md').write_text('---\nname: broken\ndescription: test\n---\n\nlocal unrecorded edit\n')
+ inventory={'version':1,'skills':[
+  {'name':'example','repository':'https://github.com/example/repo','path':'skills/example','installed_revision':base},
+  {'name':'broken','repository':'https://github.com/example/repo','path':'skills/broken','installed_revision':base},
+ ]}
+ m.INVENTORY.write_text(json.dumps(inventory))
+ m.STATE.write_text(json.dumps({'inventory_hash':hashlib.sha256(m.INVENTORY.read_bytes()).hexdigest(),'fingerprints':{'example':m.snapshot(ex_local),'broken':'mismatch'}}))
+ def fake_git2(args,cwd=None,data=None):
+  if args[0]=='clone':
+   args=list(args);args[-2]=str(source)
+  return real_git(args,cwd,data)
+ published=[]
+ m.git=fake_git2;m.notify=lambda:None;m.save_json=real_save
+ m.sync_skill_inventory=types.SimpleNamespace(preflight=lambda root:'test-head', publish=lambda root, h:published.append((root,h)))
+ m.subprocess=types.SimpleNamespace(**vars(subprocess))
+ m.subprocess.run=fake_run
+ with contextlib.redirect_stdout(io.StringIO()): result=m.run(force=True)
+ assert result==1,(result,m.REPORT.read_text())
+ assert len(published)==1
+ assert json.loads(m.INVENTORY.read_text())['skills'][0]['installed_revision']==head
+ assert json.loads(m.INVENTORY.read_text())['skills'][1]['installed_revision']==base
+ report_text=m.REPORT.read_text()
+ assert 'Not updated: local files changed since trusted baseline' in report_text
+ assert 'for succeeded skills' in report_text
+ print('PASS: partial update still publishes succeeded skills.json revisions')
+ preflight_calls=[]
+ def failing_preflight(root):
+  preflight_calls.append(root)
+  raise RuntimeError('repository has existing changes')
+ m.sync_skill_inventory=types.SimpleNamespace(preflight=failing_preflight, publish=lambda root, h:None)
+ try:
+  m.run(force=True)
+ except RuntimeError as e:
+  assert 'existing changes' in str(e)
+ else:
+  raise AssertionError('expected preflight RuntimeError')
+ assert len(preflight_calls)==1
+ assert 'last_attempt' in json.loads(m.STATE.read_text())
+ with contextlib.redirect_stdout(io.StringIO()): retry_result=m.run(force=False)
+ assert retry_result==0
+ assert len(preflight_calls)==1
+ print('PASS: preflight failure records last_attempt and respects retry backoff')

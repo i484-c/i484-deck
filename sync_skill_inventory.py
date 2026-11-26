@@ -16,6 +16,19 @@ def command(root, *args):
     return result.stdout.strip()
 
 
+def porcelain_status(root):
+    result = subprocess.run(
+        ['git', 'status', '--porcelain', '--untracked-files=all'],
+        cwd=root,
+        text=True,
+        capture_output=True,
+        timeout=180,
+    )
+    if result.returncode:
+        raise RuntimeError('Git synchronization failed: status --porcelain')
+    return result.stdout.splitlines()
+
+
 def check_remote(root):
     fetch_url = command(root, 'remote', 'get-url', 'origin')
     push_urls = command(root, 'remote', 'get-url', '--push', '--all', 'origin').splitlines()
@@ -29,7 +42,7 @@ def preflight(root):
         raise RuntimeError('not on main; synchronization stopped')
     if command(root, 'rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{upstream}') != 'origin/main':
         raise RuntimeError('unexpected upstream; synchronization stopped')
-    if command(root, 'status', '--porcelain', '--untracked-files=all'):
+    if porcelain_status(root):
         raise RuntimeError('repository has existing changes; synchronization stopped')
     head = command(root, 'rev-parse', 'HEAD')
     remote = command(root, 'ls-remote', '--heads', 'origin', 'refs/heads/main').split()
@@ -46,8 +59,8 @@ def publish(root, original_head):
         raise RuntimeError('Git destination changed during update')
     if command(root, 'diff', '--cached', '--name-only'):
         raise RuntimeError('index changed during update; synchronization stopped')
-    status = command(root, 'status', '--porcelain', '--untracked-files=all').splitlines()
-    if status != ['M skills.json']:
+    status = porcelain_status(root)
+    if status != [' M skills.json']:
         raise RuntimeError('unexpected repository changes; synchronization stopped')
     command(root, 'diff', '--check', '--', 'skills.json')
     command(root, 'add', '--', 'skills.json')
@@ -56,6 +69,6 @@ def publish(root, original_head):
     command(root, 'commit', '-m', 'Update shared skill revisions')
     if command(root, 'rev-parse', 'HEAD^') != original_head or command(root, 'diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD') != 'skills.json':
         raise RuntimeError('commit contains unexpected changes; push stopped')
-    if command(root, 'status', '--porcelain', '--untracked-files=all'):
+    if porcelain_status(root):
         raise RuntimeError('repository changed during commit; push stopped')
     command(root, 'push', 'origin', 'HEAD:refs/heads/main')
