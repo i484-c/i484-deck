@@ -204,7 +204,7 @@
       "purpose": "Select suitable frontend libraries",
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/pick-ui-library",
-      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b"
+      "installed_revision": "cdc447ac47ade70daa931b5134a56f9ba0b26e95"
     },
     {
       "name": "prototype",
