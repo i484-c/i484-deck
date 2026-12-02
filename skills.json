@@ -51,7 +51,6 @@
       "repository": "https://github.com/caru-ini/stack-diagram",
       "path": "skills/stack-diagram",
       "installed_revision": "1b375941783ff0b1503b91afa079cdf59a966523",
-      "update_policy": "notify",
       "hub": "specialty-tools-hub"
     },
     {
@@ -60,7 +59,6 @@
       "repository": "https://github.com/haydenbleasel/ultracite",
       "path": "skills/ultracite",
       "installed_revision": "f18ebab6b4e708198a043b15c259b91a73e515e7",
-      "update_policy": "notify",
       "notes": "Latest upstream with local guidance preserving existing project tooling and backend choice."
     },
     {
@@ -68,8 +66,7 @@
       "purpose": "Refine Japanese writing",
       "repository": "https://github.com/nanaism/yomiyasu",
       "path": "skills/yomiyasu",
-      "installed_revision": "fbd4e420fb71a6ba90f475898cf611ccb6a08cb2",
-      "update_policy": "notify"
+      "installed_revision": "fbd4e420fb71a6ba90f475898cf611ccb6a08cb2"
     },
     {
       "name": "learn-taste",
@@ -77,7 +74,6 @@
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/learn-taste",
       "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
-      "update_policy": "notify",
       "notes": "Local adaptation enables contextual automatic use, avoids mandatory DESIGN.md and preserves user-approved scope; upstream MIT license included."
     },
     {
@@ -100,7 +96,6 @@
       "repository": "https://github.com/cloudflare/security-audit-skill",
       "path": "skills/security-audit",
       "installed_revision": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
-      "update_policy": "notify",
       "notes": "Upstream MIT license added locally; target execution requires the upstream OS sandbox controls."
     },
     {
@@ -109,7 +104,6 @@
       "repository": "https://github.com/pbakaus/impeccable",
       "path": ".agents/skills/impeccable",
       "installed_revision": "b49177d32788f2dc585c42831d845dacf1ebed2c",
-      "update_policy": "notify",
       "notes": "Full shared skill; upstream LICENSE and NOTICE added locally. No persistent design hook installed."
     },
     {
@@ -180,7 +174,7 @@
       "purpose": "Implement responsive gesture interactions",
       "repository": "https://github.com/emilkowalski/skills",
       "path": "skills/gestures",
-      "installed_revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
+      "installed_revision": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
       "hub": "ui-motion-hub"
     },
     {
@@ -248,8 +242,7 @@
       "purpose": "Investigate hard bugs and performance regressions",
       "repository": "https://github.com/mattpocock/skills",
       "path": "skills/engineering/diagnosing-bugs",
-      "installed_revision": "5863806dd4e15c63174bee4e7515a4256792ecfa",
-      "update_policy": "notify"
+      "installed_revision": "5863806dd4e15c63174bee4e7515a4256792ecfa"
     },
     {
       "name": "improve-codebase-architecture",
@@ -285,7 +278,6 @@
       "repository": "https://github.com/mattpocock/skills",
       "path": "skills/engineering/wizard",
       "installed_revision": "5863806dd4e15c63174bee4e7515a4256792ecfa",
-      "update_policy": "notify",
       "hub": "specialty-tools-hub"
     },
     {
@@ -336,15 +328,14 @@
       "purpose": "Coordinate long-running work when requested",
       "repository": "https://github.com/mattpocock/skills",
       "path": "skills/in-progress/chief-of-staff",
-      "installed_revision": "5863806dd4e15c63174bee4e7515a4256792ecfa"
+      "installed_revision": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
     },
     {
       "name": "setup-ts-deep-modules",
       "purpose": "Set up TypeScript module boundaries when requested",
       "repository": "https://github.com/mattpocock/skills",
       "path": "skills/in-progress/setup-ts-deep-modules",
-      "installed_revision": "5863806dd4e15c63174bee4e7515a4256792ecfa",
-      "update_policy": "notify"
+      "installed_revision": "5863806dd4e15c63174bee4e7515a4256792ecfa"
     },
     {
       "name": "gsap-core",
