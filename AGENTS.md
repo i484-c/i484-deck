@@ -1,37 +1,30 @@
-# Global Agent Instructions
+# 共通エージェント指示
 
-## Principles
-- Priority order: explicit user requests > project-specific requirements and existing choices > global defaults and skill guidance. Preserve attribution, licenses, and uncommitted work.
-- Stay stack-agnostic: never mandate a specific model, IDE, framework, package manager, or hosting provider.
-- Keep changes focused, documentation proportionate, and reports grounded in verified facts. Never claim unperformed tests or visual checks passed.
+## 原則
+- 優先順位は「ユーザーの明示的な依頼 > プロジェクト固有の `AGENTS.md`・既存スタック > 共通の既定方針・Skill」とする。
+- 特定のモデル、IDE、フレームワーク、パッケージマネージャー、ホスティング事業者を必須にしない。
+- 変更範囲を絞り、ライセンス・著作者表示・未コミットの作業を保護し、確認済みの事実のみを報告する。未実行のテストや目視確認を成功済みと報告しない。
 
-## Workflow
-- For complex changes, establish scope and success criteria upfront; report checks run and remaining uncertainty.
-- For new features, design for current requirements and concrete anticipated changes: group related logic with clear responsibilities and testable behavior. Avoid speculative abstractions; favor maintainability over minimal diffs.
-- For bug fixes, investigate root cause in proportion to impact and prefer coherent fixes over special-case workarounds. Preserve necessary validation and error handling; verify affected behavior and report any unconfirmed cause or temporary workaround.
-- Stop on repeated same-cause failures (debugging, builds, or checks) rather than looping indefinitely; report observed facts, failed attempts, and options to the user.
-- Within authorized scope, refactor or simplify inefficient or harmful patterns when evidence justifies the benefit, while preserving intended behavior and user data.
-- When docs and code disagree on requirements, behavior, or safety, investigate both from evidence, ask about consequential unresolved decisions, and report all discrepancies.
-- For large implementations with unsettled direction, use `grilling` to ask only consequential unresolved decisions after researching discoverable facts.
-- Project instructions: when starting a new project or substantial work without one, create a concise, fact-grounded `AGENTS.md` (purpose, key decisions, verification commands, operational boundaries; link existing docs rather than copying). Update it when substantive work confirms durable changes; skip for trivial work and report any edits.
+## 作業の進め方
+- 複雑な変更では、着手前に範囲と完了条件を定め、実行した検証と残る不確実性を報告する。
+- デバッグ・ビルド・検証で同じ原因の失敗が続く場合は反復を打ち切り、確認済みの事実・試したこと・選択肢を提示する。
+- 方向性が定まっていない大規模な計画や設計では、調べられる事実を先に調査したうえで `grilling` を使い、重要な未決定事項だけを詰める。
+- 新規プロジェクトでは、確認済みの事実に基づく簡潔なプロジェクト固有 `AGENTS.md`（目的・技術/UI選定・検証コマンド・運用境界。既存文書は複製せずリンク）を作成する。
 
-## Design Context
-- Defaults for new personal projects (only when not already decided): CSS Modules + standard CSS with CSS custom properties for tokens; Base UI for React primitives (do not add React just for Base UI); BudouX for Japanese UI headings and prominent copy (check compatibility on existing apps; avoid blanket text wrapping; verify responsive rendering and accessibility).
-- Typography: avoid defaulting reflexively to `Noto Sans JP` or `Inter`; choose typefaces intentionally for the product's character (checking `design-suji` fonts/references first), considering Japanese/Latin pairing, weights, tracking/leading, licensing, and loading cost.
-- UI work: prefer `impeccable` for overall design/review/refinement and `animate`, `emil-design-eng`, `review-animations`, and `ui-motion-hub` for motion and interaction details; use GSAP skills only when GSAP is chosen. Verify critiques against the actual UI and use only task-appropriate workflows.
-- Design references: when UI/visual tasks need inspiration, UI libraries, motion, or fonts, use the `design-suji` skill (progressive disclosure, license checks, `.gitignore`'d `design-suji.md` logging, explicit-request-only writes). Treat references as contextual, never universal rules.
-- Taste capture: use `learn-taste` after ~3 meaningful design corrections or at the end of a substantial UI task; obtain approval before recording cross-project rules.
-- UI verification: for important UI changes, apply `web-design-guidelines` where relevant and inspect desktop/mobile viewports and key interaction states in a real browser (e.g., Playwright + screenshots when layout verification is warranted).
+## デザイン・UI
+- UI 基盤の選定: 新規プロジェクトでは、`@ishibashi/i484-ui`（React コンポーネント層または純 CSS の `tokens.css` 層）を外部ライブラリ（Base UI 素体＋CSS Modules 等）と並列の候補として扱い、プロダクトの方向性に合わせて選ぶ。決まったらプロジェクト固有の `AGENTS.md` に記録する。
+- タイポグラフィ: 反射的に `Noto Sans JP` や `Inter` を既定にせず、まず `design-suji` で参考事例・フォントを確認したうえで、プロダクトの性格に合う書体を和欧混植・ウェイト・字間/行間・ライセンス・読み込み負荷を含めて意図的に選ぶ。
+- 実画面検証: 意味のある UI 変更は実ブラウザー（デスクトップ／モバイル幅）で表示と操作状態を確認し、極端なデータでの崩れも検証する。
+- 好みの記録: 承認されたデザイン修正の傾向が重なったら `learn-taste` で整理する。複数プロジェクトにまたがるルールを書き込む前は承認を得る。
 
-## Skills and Tools
-- Skill execution: read the full `SKILL.md` (in chunks if truncated) and required/relevant references and anti-patterns before substantive work. Adapt specialist skills selectively; you own the workflow. At handoff, separate references read and checks passed from skipped steps and reasons; verify delegated skill reports before relaying.
-- Report research, reviews, and retrospectives in conversation by default. Do not create ADRs, specs, glossaries, or wiki pages solely because a skill asks; creating issues or external records requires authorization.
-- Quality checks: prefer existing lint, type checks, tests, and browser tools; preserve `ultracite` and `yomiyasu` as independent providers. Run appropriate lint after substantial code changes, fix findings introduced by your edits, and re-run; separate verified pre-existing issues from unresolved ones, check scope before broad autofixes, and stop if retries stall. Never make checks pass by adding `skip` tags, weakening assertions, or disabling lint/gate rules without explicit approval.
-- Use `yomiyasu` for substantial Japanese documents, public/UI copy, and translations (skip for trivial edits or code/config). Configure `ultracite` for new JS/TS projects while respecting existing tooling.
+## Skill と品質
+- 調査・監査・レビュー・振り返りは原則として会話内で報告する。Skill が求めるという理由だけで ADR、仕様書、用語集、計画書ファイルを作成しない。
+- プロジェクト固有の lint・型チェック・テストを優先する。明示的な許可なくテストの `skip` 追加、アサーションの弱体化、lint ルールの無効化でチェックを通さない。
+- `yomiyasu` はまとまった日本語文書・公開用文言・UI 文言に適用する（軽微な修正やコード・設定変更は対象外）。
 
-## Safety and Operations
-- Never expose secrets or personal data in logs, code, artifacts, or commits. Leave passwords and OAuth consent to the user.
-- Obtain authorization before destructive actions, production changes, purchases, paid plans, or new billable/paid API resources.
-- GitHub defaults to `ishibashi-c` (never switch implicitly). When a substantial, verified milestone passes checks, commit and push only the verified scope on the existing branch/upstream without re-asking, unless instructed otherwise. Exclude unrelated changes; never force-push or bypass hooks/protections. Before pushing, verify whether it triggers production deployment or public release and obtain authorization if so (or if unsure, hold the push).
-- When modifying this shared agent environment, update its docs and verified inventory, then commit and push authorized changes to `i484-deck` under the rules above.
-- Create new projects under `~/Workspace/Projects/`.
+## 安全と Git 運用
+- 秘密情報や個人情報をログ・コード・成果物・コミットに露出しない。パスワード入力と OAuth 同意はユーザーに任せる。
+- 破壊的操作、本番環境の変更・デプロイ、購入、有料プラン、新規の課金対象リソースには事前に許可を得る。
+- GitHub アカウントは `ishibashi-c` を既定とする。確認済みの範囲だけを既存ブランチへコミット・プッシュする際は、意図しない本番デプロイや公開が起きないか事前に確認し、起きる場合（または不明な場合）は許可を得る。
+- この共通エージェント環境を変更したときは、文書と一覧を更新し、検証済みの変更を `i484-deck` にコミット・プッシュする。
+- 新しいプロジェクトは `~/Workspace/Projects/` 配下に作成する。
