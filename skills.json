@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "max_skills": 20,
+  "max_skills": 25,
   "skills": [
     {
       "name": "design-suji",
@@ -152,6 +152,14 @@
       "path": ".",
       "revision": "e5663e6a0bdc2c2a673198bab3fb61036a7f20ee",
       "role": "高自由度アニメーション HTML スライド生成＋ブラウザ GUI 編集（ドラッグ・リサイズ・並べ替え）"
+    },
+    {
+      "name": "stack-diagram",
+      "source": "github",
+      "repository": "caru-ini/stack-diagram",
+      "path": "skills/stack-diagram",
+      "revision": "1b375941783ff0b1503b91afa079cdf59a966523",
+      "role": "システムや技術スタックの全体構成図をインタラクティブ HTML と PNG で生成する"
     }
   ]
 }
