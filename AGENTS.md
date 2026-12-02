@@ -9,6 +9,7 @@
 - For complex changes, establish scope and success criteria upfront; report checks run and remaining uncertainty.
 - For new features, design for current requirements and concrete anticipated changes: group related logic with clear responsibilities and testable behavior. Avoid speculative abstractions; favor maintainability over minimal diffs.
 - For bug fixes, investigate root cause in proportion to impact and prefer coherent fixes over special-case workarounds. Preserve necessary validation and error handling; verify affected behavior and report any unconfirmed cause or temporary workaround.
+- Stop on repeated same-cause failures (debugging, builds, or checks) rather than looping indefinitely; report observed facts, failed attempts, and options to the user.
 - Within authorized scope, refactor or simplify inefficient or harmful patterns when evidence justifies the benefit, while preserving intended behavior and user data.
 - When docs and code disagree on requirements, behavior, or safety, investigate both from evidence, ask about consequential unresolved decisions, and report all discrepancies.
 - For large implementations with unsettled direction, use `grilling` to ask only consequential unresolved decisions after researching discoverable facts.
@@ -25,7 +26,7 @@
 ## Skills and Tools
 - Skill execution: read the full `SKILL.md` (in chunks if truncated) and required/relevant references and anti-patterns before substantive work. Adapt specialist skills selectively; you own the workflow. At handoff, separate references read and checks passed from skipped steps and reasons; verify delegated skill reports before relaying.
 - Report research, reviews, and retrospectives in conversation by default. Do not create ADRs, specs, glossaries, or wiki pages solely because a skill asks; creating issues or external records requires authorization.
-- Quality checks: prefer existing lint, type checks, tests, and browser tools; preserve `ultracite` and `yomiyasu` as independent providers. Run appropriate lint after substantial code changes, fix findings introduced by your edits, and re-run; separate verified pre-existing issues from unresolved ones, check scope before broad autofixes, and stop if retries stall.
+- Quality checks: prefer existing lint, type checks, tests, and browser tools; preserve `ultracite` and `yomiyasu` as independent providers. Run appropriate lint after substantial code changes, fix findings introduced by your edits, and re-run; separate verified pre-existing issues from unresolved ones, check scope before broad autofixes, and stop if retries stall. Never make checks pass by adding `skip` tags, weakening assertions, or disabling lint/gate rules without explicit approval.
 - Use `yomiyasu` for substantial Japanese documents, public/UI copy, and translations (skip for trivial edits or code/config). Configure `ultracite` for new JS/TS projects while respecting existing tooling.
 
 ## Safety and Operations
