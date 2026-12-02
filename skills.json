@@ -58,7 +58,7 @@
       "purpose": "Guide Ultracite lint and format usage",
       "repository": "https://github.com/haydenbleasel/ultracite",
       "path": "skills/ultracite",
-      "installed_revision": "f18ebab6b4e708198a043b15c259b91a73e515e7",
+      "installed_revision": "5561f0df6227340cffe502787ba8f7b6ad991fd6",
       "notes": "Latest upstream with local guidance preserving existing project tooling and backend choice."
     },
     {
@@ -66,7 +66,7 @@
       "purpose": "Refine Japanese writing",
       "repository": "https://github.com/nanaism/yomiyasu",
       "path": "skills/yomiyasu",
-      "installed_revision": "fbd4e420fb71a6ba90f475898cf611ccb6a08cb2"
+      "installed_revision": "3979c750b5e1fe9892bd47bb354f0fb51d534ff2"
     },
     {
       "name": "learn-taste",
@@ -103,7 +103,7 @@
       "purpose": "Selectively design, review, and refine UI",
       "repository": "https://github.com/pbakaus/impeccable",
       "path": ".agents/skills/impeccable",
-      "installed_revision": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+      "installed_revision": "b5394650b94dbf5e6d03baa8765070bff6aa8d86",
       "notes": "Full shared skill; upstream LICENSE and NOTICE added locally. No persistent design hook installed."
     },
     {
