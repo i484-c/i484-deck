@@ -1,32 +1,156 @@
 # i484-deck
 
-Codex、Antigravity、DSH で共有する共通エージェント環境（`AGENTS.md` と共通 Skill 台帳）を管理するリポジトリです。
+Codex、Antigravity、DSH で共有する共通エージェント環境を管理するリポジトリです。共通の指示ファイル（`AGENTS.md`）、共通 Skill の一覧（`skills.json`）、同期と検証を行う CLI（`deck.py`）、実行時確認の項目（`evaluation.md`）を置いています。各プロジェクト固有の設計判断、コード、設定はそれぞれのリポジトリに残します。
+
+## 全体構成
+
+```mermaid
+flowchart TD
+    Repo["i484-deck<br/>AGENTS.md / skills.json / deck.py"]
+    SharedAgents["~/.agents/AGENTS.md<br/>共通指示へのリンク"]
+    SharedSkills["~/.agents/skills/<br/>19本フラット（上限20本）"]
+    AgConfig["~/.gemini/config/skills.json<br/>include_only を同期"]
+    Codex["Codex<br/>~/.codex/AGENTS.md"]
+    Antigravity["Antigravity<br/>~/.gemini/AGENTS.md"]
+    DSH["DSH<br/>~/.dsh/AGENTS.md"]
+    Project["各プロジェクト<br/>固有の AGENTS.md / .agents/skills/"]
+
+    Repo --> SharedAgents
+    Repo --> SharedSkills
+    Repo --> AgConfig
+    SharedAgents --> Codex
+    SharedAgents --> Antigravity
+    SharedAgents --> DSH
+    SharedSkills --> Codex
+    SharedSkills --> Antigravity
+    SharedSkills --> DSH
+    AgConfig --> Antigravity
+    Codex --> Project
+    Antigravity --> Project
+    DSH --> Project
+```
+
+図の矢印は参照と同期の関係を示しています。実際の読み込み挙動は各エージェントのバージョンや設定に依存します。
 
 ## 設計方針
-- **Thin Harness, Curated Weapons**: モデル性能向上で解決する汎用コーディング補助は増やさず、モデルが素で持たない固有の武器（個人資産・審美基準・実操作ツール）だけを共通層に置きます。
-- **フラット構成（上限 20 本・現在 19 本）**: 2 層ハブや上流 Skill への手作業パッチ・自動 3-way merge は持ちません。上限を超える場合は 1-in, 1-out で入れ替えます。
-- **上流の再現性とライセンス保護**: GitHub Skill はコミット SHA でピン留めし、`deck.py sync` 時にリポジトリルートの `LICENSE*` / `NOTICE*` も自動コピーします。上流に `disable-model-invocation: true` があり自動発火させたい Skill（`learn-taste` / `review-animations`）のみ、`skills.json` の `"allow_model_invocation": true` で宣言的に解除します。
-- **特定スタックはプロジェクト層へ**: GSAP、Expo、Swift、Chrome 拡張、重量級セキュリティ監査などは必要なリポジトリの `.agents/skills/` に配置します（`i484-deck` 自身のメンテ用に `.agents/skills/writing-for-agents/` を配置しています）。
 
-## コマンド
+- 共通層を薄く保つ: モデル本体の性能で補える汎用的な補助 Skill は増やさず、個人のデザイン参考帳、審美・品質基準、実ブラウザー操作のように固有の役割を持つ Skill だけを共通層に置きます。
+- フラット構成で上限 20 本にする: 2 層ハブや手動パッチ、自動 3-way merge は持ちません。現在は 19 本を配置しており、上限 20 本を超える場合は既存の 1 本を外してから追加します。
+- 上流はコミット SHA で固定する: GitHub から取得する 18 本は 40 桁のコミット SHA でピン留めし、`deck.py sync` 実行時にリポジトリルートの `LICENSE*` と `NOTICE*` もあわせてコピーします。上流に `disable-model-invocation: true` があり自動起動させたい Skill（`learn-taste` と `review-animations`）だけ、`skills.json` に `"allow_model_invocation": true` を書いて同期時に該当行を除去します。
+- 更新確認は手動で行う: macOS の定期実行（LaunchAgent）による自動更新は使わず、必要なタイミングで `deck.py check-updates` を実行して上流の差分を確認します。
+- 特定技術はプロジェクト層へ分ける: GSAP、Expo、Swift、Chrome 拡張、重量級のセキュリティ監査などは使うリポジトリの `.agents/skills/` に配置します。`i484-deck` 自身のメンテ用にも `.agents/skills/writing-for-agents/` を置いています。
+
+## 共通 Skill 一覧（19 / 20 本）
+
+### デザイン・UI
+
+| Skill | 取得元 | 役割 |
+| --- | --- | --- |
+| `design-suji` | ローカル手動管理 | 個人のデザイン参考帳から参考事例・ルール・フォントを段階取得し記録する |
+| `learn-taste` | `emilkowalski/skills` | 承認されたデザイン修正の理由を整理し、好みをルールとして記録する（`allow_model_invocation`） |
+| `frontend-design` | `anthropics/skills` | ゼロからの新規 UI 立ち上げと既定テンプレートに頼らないデザイン設計 |
+| `impeccable` | `pbakaus/impeccable` | 既存 UI の視覚品質・構成・操作性のレビューと磨き込み |
+| `pick-ui-library` | `emilkowalski/skills` | プロダクト要件に合う UI 基盤の選定（`@ishibashi/i484-ui` と並列比較） |
+
+### React 設計
+
+| Skill | 取得元 | 役割 |
+| --- | --- | --- |
+| `composition-patterns` | `vercel-labs/agent-skills` | boolean props の肥大化を防ぐ React コンポーネント合成設計 |
+| `react-best-practices` | `vercel-labs/agent-skills` | React・バンドル・レンダリングのパフォーマンス最適化 |
+
+### 動き・表示検証
+
+| Skill | 取得元 | 役割 |
+| --- | --- | --- |
+| `animate` | `emilkowalski/skills` | 軽量な実装手段を優先する Web UI アニメーションの 7 ステップ実装 |
+| `gestures` | `emilkowalski/skills` | Base UI Drawer 優先・ドラッグやスワイプの物理的な操作感実装 |
+| `choreograph` | `emilkowalski/skills` | 複数要素が連動する画面の配役・順序・オーバーラップ設計 |
+| `review-animations` | `emilkowalski/skills` | 既存アニメーションや差分の厳格レビュー（`allow_model_invocation`） |
+| `break-ui` | `emilkowalski/skills` | 長文・空データ・極端な数値による UI 表示崩れの検証 |
+| `playwright-cli` | `microsoft/playwright-cli` | 実ブラウザーの操作・スクリーンショット・PDF 書き出し検証 |
+
+### Web 標準・品質
+
+| Skill | 取得元 | 役割 |
+| --- | --- | --- |
+| `modern-web-guidance` | `GoogleChrome/modern-web-guidance` | 最新 Web 標準とブラウザー互換データの段階取得 |
+| `web-quality-audit` | `addyosmani/web-quality-skills` | Core Web Vitals・アクセシビリティ・SEO・ヘッダーの実測ベース総合監査 |
+| `ultracite` | `haydenbleasel/ultracite` | Biome などの型安全・アクセシビリティ・Lint 基準の維持 |
+
+### 文章・計画・スライド
+
+| Skill | 取得元 | 役割 |
+| --- | --- | --- |
+| `yomiyasu` | `nanaism/yomiyasu` | 不自然な表現を整え、自然な日本語文書・UI 文言へ推敲する |
+| `grilling` | `mattpocock/skills` | 曖昧な計画・仕様の前提を質問で深掘りする |
+| `frontend-slides-editable` | `archlizheng/frontend-slides-editable` | アニメーション付き HTML スライド生成とブラウザー上の GUI 編集 |
+
+注記: `composition-patterns` と `react-best-practices` は上流の `SKILL.md` の記載に合わせて、実行時はそれぞれ `vercel-composition-patterns`、`vercel-react-best-practices` として認識されます。各 Skill のピン留め先コミット SHA は [skills.json](skills.json) を参照してください。
+
+## セットアップとコマンド
+
+前提: macOS に `python3`（標準ライブラリのみ使用）と `git` が入っていること。
+
+### 新しい Mac での復元手順
+
+1. このリポジトリをクローンします。
+2. ローカル管理の `~/.agents/skills/design-suji/` を配置します。`design-suji` は `source: "local"` のため、`deck.py sync` では取得も上書きも行いません。
+3. 次のコマンドでシンボリックリンク作成、18 本の GitHub Skill 取得、Antigravity の `include_only` 同期をまとめて実行します。
 
 ```bash
-# 新 Mac 復元・一括同期（シンボリックリンク作成＋未登録 Skill 整理＋Antigravity include_only 同期）
 python3 deck.py sync --link --clean
+```
 
-# 環境の整合性チェック（リンク・19/20上限・SKILL.md・Antigravity 設定確認）
+4. 整合性を確認します。
+
+```bash
+python3 deck.py doctor
+```
+
+### 日常コマンド
+
+```bash
+# 環境の整合性チェック（skills.json・上限・シンボリックリンク・SKILL.md・Antigravity 設定）
 python3 deck.py doctor
 
-# 上流の更新確認（読み取り専用・自動書き換えなし）
+# 上流の新しいコミット有無を確認（読み取り専用・ローカルは変更しない）
 python3 deck.py check-updates
+
+# ピン留めした SHA で再同期（未登録 Skill を消さない通常実行）
+python3 deck.py sync
+
+# 未登録 Skill の整理とシンボリックリンク作成を含めて同期
+python3 deck.py sync --link --clean
 
 # ユニットテスト
 python3 -m unittest discover -s tests -v
 ```
 
-## ファイル構成
-- `AGENTS.md`: 各エージェントからシンボリックリンクで参照する共通指示（日本語原本）
-- `skills.json`: 共通 Skill の唯一の台帳（`source: "local"` は手動管理、`source: "github"` は SHA ピン留め）
-- `deck.py`: 標準ライブラリ完結の管理 CLI
-- `evaluation.md`: モデル刷新や構成変更時のスモークテスト項目
-- `.agents/skills/writing-for-agents/`: `i484-deck` 自身のメンテ専用ローカル Skill
+### Skill の更新・入れ替え手順
+
+1. `python3 deck.py check-updates` で更新があるリポジトリを確認します。
+2. 更新または入れ替えたいエントリの `revision`（必要に応じて `path`）を [skills.json](skills.json) で書き換えます。20 本を超える場合は既存の 1 本を先に外します。
+3. `python3 deck.py sync --clean`（新規や削除がなければ `python3 deck.py sync`）を実行します。
+4. `python3 deck.py doctor` と `python3 -m unittest discover -s tests -v` を通し、問題がなければコミットしてプッシュします。
+5. Codex、Antigravity、DSH で新しいセッションを開き、[evaluation.md](evaluation.md) の項目で読み込みと動作を確認します。
+
+## リポジトリのファイル構成
+
+| パス | 役割 |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | 各エージェントからシンボリックリンクで参照する共通指示（日本語原本） |
+| [skills.json](skills.json) | 共通 Skill の一覧とピン留め先コミット SHA、上限数（`max_skills: 20`） |
+| [deck.py](deck.py) | `doctor` / `sync` / `check-updates` を提供する管理 CLI |
+| [evaluation.md](evaluation.md) | モデル刷新や構成変更時に使う実行時スモークテスト項目 |
+| [tests/test_deck.py](tests/test_deck.py) | `deck.py` のユニットテスト |
+| `.agents/skills/writing-for-agents/` | `i484-deck` 自身のメンテ時だけ参照するプロジェクトローカル Skill |
+
+このリポジトリには共通 Skill の本体、認証情報、会話履歴、各プロジェクトのコードは含めません。
+
+## 運用上の注意
+
+- `deck.py doctor` は設定とファイル存在の検証です。各エージェントが実際に指示や Skill を読み込んで動作するかは、[evaluation.md](evaluation.md) に沿って新規セッションで確認します。
+- `deck.py sync --link` は、リンク先にシンボリックリンクではない通常ファイルがある場合は上書きせず停止します。
+- 更新後の `AGENTS.md` や Skill を反映するには、Codex、Antigravity、DSH で新しいセッションを開始します。
+- 移行前の旧構成（v1: 56 本・2 層ハブ・LaunchAgent 自動更新）は Git タグ `v1-archive` に残しています。
