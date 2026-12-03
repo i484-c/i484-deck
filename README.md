@@ -11,12 +11,12 @@ Codex、Antigravity、DSH で共有する共通エージェント環境を管理
 ## 設計方針
 
 - 共通層を薄く保つ: モデル本体の性能で補える汎用的な補助 Skill は増やさず、個人のデザイン参考帳、審美・品質基準、実ブラウザー操作のように固有の役割を持つ Skill だけを共通層に置きます。
-- フラット構成で上限 25 本にする: 2 層ハブや手動パッチ、自動 3-way merge は持ちません。現在は 20 本を配置しており、上限 25 本を超える場合は既存の 1 本を外してから追加します。
-- 上流はコミット SHA で固定する: GitHub から取得する 19 本は 40 桁のコミット SHA でピン留めし、`deck.py sync` 実行時にリポジトリルートの `LICENSE*` と `NOTICE*` もあわせてコピーします。上流に `disable-model-invocation: true` があり自動起動させたい Skill（`learn-taste` と `review-animations`）だけ、`skills.json` に `"allow_model_invocation": true` を書いて同期時に該当行を除去します。
+- フラット構成で上限 25 本にする: 2 層ハブや手動パッチ、自動 3-way merge は持ちません。現在は 21 本を配置しており、上限 25 本を超える場合は既存の 1 本を外してから追加します。
+- 上流はコミット SHA で固定する: GitHub から取得する 20 本は 40 桁のコミット SHA でピン留めし、`deck.py sync` 実行時にリポジトリルートの `LICENSE*` と `NOTICE*` もあわせてコピーします。上流に `disable-model-invocation: true` があり自動起動させたい Skill（`learn-taste` と `review-animations`）だけ、`skills.json` に `"allow_model_invocation": true` を書いて同期時に該当行を除去します。
 - 更新確認は手動で行う: macOS の定期実行（LaunchAgent）による自動更新は使わず、必要なタイミングで `deck.py check-updates` を実行して上流の差分を確認します。
 - 特定技術はプロジェクト層へ分ける: GSAP、Expo、Swift、Chrome 拡張、重量級のセキュリティ監査などは使うリポジトリの `.agents/skills/` に配置します。`i484-deck` 自身のメンテ用にも `.agents/skills/writing-for-agents/` を置いています。
 
-## 共通 Skill 一覧（20 / 25 本）
+## 共通 Skill 一覧（21 / 25 本）
 
 ### デザイン・UI
 
@@ -61,6 +61,7 @@ Codex、Antigravity、DSH で共有する共通エージェント環境を管理
 | `yomiyasu` | `nanaism/yomiyasu` | 不自然な表現を整え、自然な日本語文書・UI 文言へ推敲する |
 | `grilling` | `mattpocock/skills` | 曖昧な計画・仕様の前提を質問で深掘りする |
 | `frontend-slides-editable` | `archlizheng/frontend-slides-editable` | アニメーション付き HTML スライド生成とブラウザー上の GUI 編集 |
+| `i484-slides` | `ishibashi-c/i484-slides` | Slidev ベースの動くプレゼンと崩れない PDF 配布資料の制作・Playwright 視覚 QA |
 | `stack-diagram` | `caru-ini/stack-diagram` | システムや技術スタックの全体構成図を HTML と PNG で生成する |
 
 注記: `composition-patterns` と `react-best-practices` は上流の `SKILL.md` の記載に合わせて、実行時はそれぞれ `vercel-composition-patterns`、`vercel-react-best-practices` として認識されます。各 Skill のピン留め先コミット SHA は [skills.json](skills.json) を参照してください。
@@ -73,7 +74,7 @@ Codex、Antigravity、DSH で共有する共通エージェント環境を管理
 
 1. このリポジトリをクローンします。
 2. ローカル管理の `~/.agents/skills/design-suji/` を配置します。`design-suji` は `source: "local"` のため、`deck.py sync` では取得も上書きも行いません。
-3. 次のコマンドでシンボリックリンク作成、19 本の GitHub Skill 取得、Antigravity の `include_only` 同期をまとめて実行します。
+3. 次のコマンドでシンボリックリンク作成、20 本の GitHub Skill 取得、Antigravity の `include_only` 同期をまとめて実行します。
 
 ```bash
 python3 deck.py sync --link --clean

@@ -154,6 +154,14 @@
       "role": "高自由度アニメーション HTML スライド生成＋ブラウザ GUI 編集（ドラッグ・リサイズ・並べ替え）"
     },
     {
+      "name": "i484-slides",
+      "source": "github",
+      "repository": "ishibashi-c/i484-slides",
+      "path": "skills/i484-slides",
+      "revision": "8b7d4061d041320b5adef9d10a27a14c6625d179",
+      "role": "Slidevベースの動くプレゼンと崩れないPDF配布資料の制作・Playwright視覚QA"
+    },
+    {
       "name": "stack-diagram",
       "source": "github",
       "repository": "caru-ini/stack-diagram",
