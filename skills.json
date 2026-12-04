@@ -156,9 +156,9 @@
     {
       "name": "i484-slides",
       "source": "github",
-      "repository": "ishibashi-c/i484-slides",
+      "repository": "i484-c/i484-slides",
       "path": "skills/i484-slides",
-      "revision": "85bbaf36aed45dccd3fbdf72548b60c6ed3c9694",
+      "revision": "69d2da0d759332101db6b52f2f8f6f0e6cf7a8c2",
       "role": "Slidevベースの動くプレゼンと崩れないPDF配布資料の制作・Playwright視覚QA"
     },
     {

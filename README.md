@@ -61,7 +61,7 @@ Codex、Antigravity、DSH で共有する共通エージェント環境を管理
 | `yomiyasu` | `nanaism/yomiyasu` | 不自然な表現を整え、自然な日本語文書・UI 文言へ推敲する |
 | `grilling` | `mattpocock/skills` | 曖昧な計画・仕様の前提を質問で深掘りする |
 | `frontend-slides-editable` | `archlizheng/frontend-slides-editable` | アニメーション付き HTML スライド生成とブラウザー上の GUI 編集 |
-| `i484-slides` | `ishibashi-c/i484-slides` | Slidev ベースの動くプレゼンと崩れない PDF 配布資料の制作・Playwright 視覚 QA |
+| `i484-slides` | `i484-c/i484-slides` | Slidev ベースの動くプレゼンと崩れない PDF 配布資料の制作・Playwright 視覚 QA |
 | `stack-diagram` | `caru-ini/stack-diagram` | システムや技術スタックの全体構成図を HTML と PNG で生成する |
 
 注記: `composition-patterns` と `react-best-practices` は上流の `SKILL.md` の記載に合わせて、実行時はそれぞれ `vercel-composition-patterns`、`vercel-react-best-practices` として認識されます。各 Skill のピン留め先コミット SHA は [skills.json](skills.json) を参照してください。
