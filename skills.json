@@ -158,7 +158,7 @@
       "source": "github",
       "repository": "i484-c/i484-slides",
       "path": "skills/i484-slides",
-      "revision": "d38a744e33885220c1f4c0463d87ce86cfab1a26",
+      "revision": "453b272d61fdc1c6ccf5f283850c99174cf971ca",
       "role": "Slidevベースの動くプレゼンと崩れないPDF配布資料の制作・Playwright視覚QA"
     },
     {
@@ -166,7 +166,7 @@
       "source": "github",
       "repository": "i484-c/i484-svg-art",
       "path": "skills/i484-svg-art",
-      "revision": "708d7d8a6ff367aa961f1d9191bd66e1e70f14e0",
+      "revision": "e70705f60df9f9908dea4bec221f44d6abb835ee",
       "role": "輪郭線なし2トーン幾何学SVGアートの生成・トークン追従・Playwright視覚QA"
     },
     {
