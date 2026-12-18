@@ -11,12 +11,12 @@ Codex、Antigravity、DSH で共有する共通エージェント環境を管理
 ## 設計方針
 
 - 共通層を薄く保つ: モデル本体の性能で補える汎用的な補助 Skill は増やさず、個人のデザイン参考帳、審美・品質基準、実ブラウザー操作のように固有の役割を持つ Skill だけを共通層に置きます。
-- フラット構成で上限 25 本にする: 2 層ハブや手動パッチ、自動 3-way merge は持ちません。現在は 24 本を配置しており、上限 25 本を超える場合は既存の 1 本を外してから追加します。
-- 上流はコミット SHA で固定する: GitHub から取得する 23 本は 40 桁のコミット SHA でピン留めし、`deck.py sync` 実行時にリポジトリルートの `LICENSE*` と `NOTICE*` もあわせてコピーします。上流に `disable-model-invocation: true` があり自動起動させたい Skill（`learn-taste` と `review-animations`）だけ、`skills.json` に `"allow_model_invocation": true` を書いて同期時に該当行を除去します。
+- フラット構成で上限 25 本にする: 2 層ハブや手動パッチ、自動 3-way merge は持ちません。現在は 25 本を配置しており、上限 25 本を超える場合は既存の 1 本を外してから追加します。
+- 上流はコミット SHA で固定する: GitHub から取得する 24 本は 40 桁のコミット SHA でピン留めし、`deck.py sync` 実行時にリポジトリルートの `LICENSE*` と `NOTICE*` もあわせてコピーします。上流に `disable-model-invocation: true` があり自動起動させたい Skill（`learn-taste` と `review-animations`）だけ、`skills.json` に `"allow_model_invocation": true` を書いて同期時に該当行を除去します。
 - 更新確認は手動で行う: macOS の定期実行（LaunchAgent）による自動更新は使わず、必要なタイミングで `deck.py check-updates` を実行して上流の差分を確認します。
 - 特定技術はプロジェクト層へ分ける: GSAP、Expo、Swift、Chrome 拡張、重量級のセキュリティ監査などは使うリポジトリの `.agents/skills/` に配置します。`i484-deck` 自身のメンテ用にも `.agents/skills/writing-for-agents/` を置いています。
 
-## 共通 Skill 一覧（24 / 25 本）
+## 共通 Skill 一覧（25 / 25 本）
 
 ### デザイン・UI
 
@@ -46,6 +46,7 @@ Codex、Antigravity、DSH で共有する共通エージェント環境を管理
 | `choreograph` | `emilkowalski/skills` | 複数要素が連動する画面の配役・順序・オーバーラップ設計 |
 | `review-animations` | `emilkowalski/skills` | 既存アニメーションや差分の厳格レビュー（`allow_model_invocation`） |
 | `break-ui` | `emilkowalski/skills` | 長文・空データ・極端な数値による UI 表示崩れの検証 |
+| `mobile-native` | `emilkowalski/skills` | Web アプリをスマホ実機でネイティブ品質に仕上げる CSS・メタタグ・タッチ層修正 |
 | `playwright-cli` | `microsoft/playwright-cli` | 実ブラウザーの操作・スクリーンショット・PDF 書き出し検証 |
 
 ### Web 標準・品質
@@ -77,7 +78,7 @@ Codex、Antigravity、DSH で共有する共通エージェント環境を管理
 
 1. このリポジトリをクローンします。
 2. ローカル管理の `~/.agents/skills/design-suji/` を配置します。`design-suji` は `source: "local"` のため、`deck.py sync` では取得も上書きも行いません。
-3. 次のコマンドでシンボリックリンク作成、23 本の GitHub Skill 取得、Antigravity の `include_only` 同期をまとめて実行します。
+3. 次のコマンドでシンボリックリンク作成、24 本の GitHub Skill 取得、Antigravity の `include_only` 同期をまとめて実行します。
 
 ```bash
 python3 deck.py sync --link --clean

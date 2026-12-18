@@ -106,6 +106,14 @@
       "role": "長文・空データ・極端な数値による UI 表示崩れの破壊検証"
     },
     {
+      "name": "mobile-native",
+      "source": "github",
+      "repository": "emilkowalski/skills",
+      "path": "skills/mobile-native",
+      "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "role": "Web アプリをスマホ実機でネイティブ品質に仕上げる CSS・メタタグ・タッチ層修正"
+    },
+    {
       "name": "playwright-cli",
       "source": "github",
       "repository": "microsoft/playwright-cli",
