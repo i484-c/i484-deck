@@ -16,6 +16,15 @@ Codex、Antigravity、DSH で共有する共通エージェント環境を管理
 - 更新確認は手動で行う: macOS の定期実行（LaunchAgent）による自動更新は使わず、必要なタイミングで `deck.py check-updates` を実行して上流の差分を確認します。
 - 特定技術はプロジェクト層へ分ける: GSAP、Expo、Swift、Chrome 拡張、重量級のセキュリティ監査などは使うリポジトリの `.agents/skills/` に配置します。`i484-deck` 自身のメンテ用にも `.agents/skills/writing-for-agents/` を置いています。
 
+## 共通指示（`AGENTS.md`）の主な方針
+
+詳細は [AGENTS.md](AGENTS.md) を参照してください。主な運用ルールは次のとおりです。
+
+- **原則**: 「ユーザー依頼 > プロジェクト固有 `AGENTS.md`・既存スタック > 共通方針・Skill」の順で優先し、特定のモデル・IDE・フレームワーク・PM を必須にしません。確認済みの事実のみを報告します。
+- **品質と lint / format**: 実装・修正後はリポジトリ定義の検証コマンド（`lint` / `typecheck` / `test` 等）を無断の `skip` やルール無効化なしにエラーゼロで通します。新規 JS/TS プロジェクトは `oxlint` + `oxfmt`（`-E` 厳密固定、`lint` / `lint:fix`、React 17+ では `react/react-in-jsx-scope: "off"`）を既定候補とします。
+- **デザイン・UI**: 新規プロジェクトでは `@ishibashi/i484-ui` を外部ライブラリと並列検討し、`design-suji` を確認したうえで書体を選定します。意味のある UI 変更はデスクトップ／モバイル幅の実ブラウザーで確認します。
+- **安全と Git 運用**: 秘密情報を露出せず、不可逆操作・本番デプロイ・課金リソース・横断ルール書き込みは事前許可を得ます。GitHub アカウントは `i484-c` を既定とし、自分所有かつ本番デプロイに直結しないリポジトリの既存作業ブランチのみ検証後コミット・プッシュ可（`main`/`master`・履歴書き換え・force push は事前確認）。新規プロジェクトは `~/Workspace/Projects/` 配下に配置します。
+
 ## 共通 Skill 一覧（24 / 25 本）
 
 ### デザイン・UI
