@@ -138,14 +138,6 @@
       "role": "Core Web Vitals・a11y・SEO・ヘッダーの実測ベース総合監査"
     },
     {
-      "name": "ultracite",
-      "source": "github",
-      "repository": "haydenbleasel/ultracite",
-      "path": "skills/ultracite",
-      "revision": "c60f7b4e7671073af0f116a18c99322a42e2bdbf",
-      "role": "Biome 等の厳格な型安全・a11y・Lint 基準の維持"
-    },
-    {
       "name": "yomiyasu",
       "source": "github",
       "repository": "nanaism/yomiyasu",
