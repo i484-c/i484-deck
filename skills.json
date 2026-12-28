@@ -1,11 +1,19 @@
 {
   "version": 2,
-  "max_skills": 25,
+  "max_skills": 30,
   "skills": [
     {
       "name": "design-suji",
       "source": "local",
       "role": "個人のデザイン参考帳から参考事例・ルール・フォントを段階取得し記録する"
+    },
+    {
+      "name": "i484-docs",
+      "source": "github",
+      "repository": "i484-c/i484-docs",
+      "path": "skills/i484-docs",
+      "revision": "51fce77965652ea83749c0e6bc679185a1d52f20",
+      "role": "共有JSONモデルからA4調査・分析レポートのHTML/PDFとネイティブDOCXを生成するi484紙面スキル"
     },
     {
       "name": "learn-taste",
@@ -166,24 +174,24 @@
       "source": "github",
       "repository": "i484-c/i484-slides",
       "path": "skills/i484-slides",
-      "revision": "453b272d61fdc1c6ccf5f283850c99174cf971ca",
-      "role": "Slidevベースの動くプレゼンと崩れないPDF配布資料の制作・Playwright視覚QA"
+      "revision": "003b49b6cefafccc7944d0de714fcd270666dbbf",
+      "role": "Slidevベースの16:9プレゼン/配布資料をi484ハウスデザインで制作・PDF出力・Playwright視覚QA"
     },
     {
       "name": "i484-svg-art",
       "source": "github",
       "repository": "i484-c/i484-svg-art",
       "path": "skills/i484-svg-art",
-      "revision": "e70705f60df9f9908dea4bec221f44d6abb835ee",
-      "role": "輪郭線なし2トーン幾何学SVGアートの生成・トークン追従・Playwright視覚QA"
+      "revision": "032feb5ba342c5b39eb609bdc14d21bc89fc4ce5",
+      "role": "i484のSVGビジュアル基盤（図解・チャートの決定的生成、イラストのビジョン反復、トークン追従、構造リント/Playwright視覚QA）"
     },
     {
       "name": "i484-ui",
       "source": "github",
       "repository": "i484-c/i484-ui",
       "path": "skills/i484-ui",
-      "revision": "c10a8d0967c06d60f1a9c0bdf4b431bfb9432676",
-      "role": "P3パッケージ骨格・和顔料12色・すーっ×スポンっモーションに基づく @ishibashi/i484-ui の設計・実装・3部作連携"
+      "revision": "74006ab9dd69bf5f89b2315eeb9924317b41d437",
+      "role": "硬いナタデココ原則に基づく @ishibashi/i484-ui の設計・実装（12和顔料・4面濃度イメージ・ハウス書体・5語彙モーション・監査）"
     },
     {
       "name": "stack-diagram",
