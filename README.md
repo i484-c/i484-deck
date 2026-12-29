@@ -22,8 +22,8 @@ Codex、Antigravity、DSH で共有する共通エージェント環境を管理
 
 - **原則**: 「ユーザー依頼 > プロジェクト固有 `AGENTS.md`・既存スタック > 共通方針・Skill」の順で優先し、特定のモデル・IDE・フレームワーク・PM を必須にしません。確認済みの事実のみを報告します。
 - **品質と lint / format**: 実装・修正後はリポジトリ定義の検証コマンド（`lint` / `typecheck` / `test` 等）を無断の `skip` やルール無効化なしにエラーゼロで通します。新規 JS/TS プロジェクトは `oxlint` + `oxfmt`（`-E` 厳密固定、`lint` / `lint:fix`、React 17+ では `react/react-in-jsx-scope: "off"`）を既定候補とします。
-- **デザイン・UI**: 新規プロジェクトでは `@ishibashi/i484-ui` を外部ライブラリと並列検討し、`design-suji` を確認したうえで書体を選定します。意味のある UI 変更はデスクトップ／モバイル幅の実ブラウザーで確認します。
-- **安全と Git 運用**: 秘密情報を露出せず、不可逆操作・本番デプロイ・課金リソース・横断ルール書き込みは事前許可を得ます。GitHub アカウントは `i484-c` を既定とし、自分所有かつ本番デプロイに直結しないリポジトリの既存作業ブランチのみ検証後コミット・プッシュ可（`main`/`master`・履歴書き換え・force push は事前確認）。新規プロジェクトは `~/Workspace/Projects/` 配下に配置します。
+- **デザイン・UI**: 新規プロジェクトでは `@i484patch/i484-ui` を外部ライブラリと並列検討し、`design-suji` を確認したうえで書体を選定します。意味のある UI 変更はデスクトップ／モバイル幅の実ブラウザーで確認します。
+- **安全と Git 運用**: 秘密情報を露出せず、不可逆操作・本番デプロイ・課金リソース・横断ルール書き込みは事前許可を得ます。GitHub アカウントは `i484patch` を既定とし、自分所有かつ本番デプロイに直結しないリポジトリの既存作業ブランチのみ検証後コミット・プッシュ可（`main`/`master`・履歴書き換え・force push は事前確認）。新規プロジェクトは `~/Workspace/Projects/` 配下に配置します。
 
 ## 共通 Skill 一覧（25 / 30 本）
 
@@ -35,9 +35,9 @@ Codex、Antigravity、DSH で共有する共通エージェント環境を管理
 | `learn-taste` | `emilkowalski/skills` | 承認されたデザイン修正の理由を整理し、好みをルールとして記録する（`allow_model_invocation`） |
 | `frontend-design` | `anthropics/skills` | ゼロからの新規 UI 立ち上げと既定テンプレートに頼らないデザイン設計 |
 | `impeccable` | `pbakaus/impeccable` | 既存 UI の視覚品質・構成・操作性のレビューと磨き込み |
-| `pick-ui-library` | `emilkowalski/skills` | プロダクト要件に合う UI 基盤の選定（`@ishibashi/i484-ui` と並列比較） |
+| `pick-ui-library` | `emilkowalski/skills` | プロダクト要件に合う UI 基盤の選定（`@i484patch/i484-ui` と並列比較） |
 | `ui-research` | `emilkowalski/skills` | 実装前に優れたプロダクト・OSS・仕様を実測調査し、1つの推奨案と具体値にまとめる |
-| `i484-ui` | `i484-c/i484-ui` | 硬いナタデココ原則に基づく `@ishibashi/i484-ui` の設計・実装（12 和顔料・4 面濃度イメージ・ハウス書体・5 語彙モーション・監査） |
+| `i484-ui` | `i484patch/i484-ui` | 硬いナタデココ原則に基づく `@i484patch/i484-ui` の設計・実装（12 和顔料・4 面濃度イメージ・ハウス書体・5 語彙モーション・監査） |
 
 ### React 設計
 
@@ -72,9 +72,9 @@ Codex、Antigravity、DSH で共有する共通エージェント環境を管理
 | `yomiyasu` | `nanaism/yomiyasu` | 不自然な表現を整え、自然な日本語文書・UI 文言へ推敲する |
 | `grilling` | `mattpocock/skills` | 曖昧な計画・仕様の前提を質問で深掘りする |
 | `frontend-slides-editable` | `archlizheng/frontend-slides-editable` | アニメーション付き HTML スライド生成とブラウザー上の GUI 編集 |
-| `i484-slides` | `i484-c/i484-slides` | Slidev ベースの 16:9 プレゼン／配布資料を i484 ハウスデザインで制作・PDF 出力・Playwright 視覚 QA |
-| `i484-svg-art` | `i484-c/i484-svg-art` | i484 の SVG ビジュアル基盤（図解・チャートの決定的生成、イラストのビジョン反復、トークン追従、構造リント／Playwright 視覚 QA） |
-| `i484-docs` | `i484-c/i484-docs` | 共有 JSON モデルから A4 調査・分析レポートの HTML／PDF とネイティブ DOCX を生成する i484 紙面スキル |
+| `i484-slides` | `i484patch/i484-slides` | Slidev ベースの 16:9 プレゼン／配布資料を i484 ハウスデザインで制作・PDF 出力・Playwright 視覚 QA |
+| `i484-svg-art` | `i484patch/i484-svg-art` | i484 の SVG ビジュアル基盤（図解・チャートの決定的生成、イラストのビジョン反復、トークン追従、構造リント／Playwright 視覚 QA） |
+| `i484-docs` | `i484patch/i484-docs` | 共有 JSON モデルから A4 調査・分析レポートの HTML／PDF とネイティブ DOCX を生成する i484 紙面スキル |
 | `stack-diagram` | `caru-ini/stack-diagram` | システムや技術スタックの全体構成図を HTML と PNG で生成する |
 
 注記: `composition-patterns` と `react-best-practices` は上流の `SKILL.md` の記載に合わせて、実行時はそれぞれ `vercel-composition-patterns`、`vercel-react-best-practices` として認識されます。各 Skill のピン留め先コミット SHA は [skills.json](skills.json) を参照してください。
