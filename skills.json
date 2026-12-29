@@ -174,8 +174,8 @@
       "source": "github",
       "repository": "i484-c/i484-slides",
       "path": "skills/i484-slides",
-      "revision": "003b49b6cefafccc7944d0de714fcd270666dbbf",
-      "role": "Slidevベースの16:9プレゼン/配布資料をi484ハウスデザインで制作・PDF出力・Playwright視覚QA"
+      "revision": "50e96a12e5474e05ddad427461225a28233832f8",
+      "role": "Slidevベースの16:9プレゼン/配布資料をi484紙面文法（18レイアウト・VoiceBubble・12和顔料ライブ配色・5語彙モーション）で制作・PDF出力・Playwright視覚QA"
     },
     {
       "name": "i484-svg-art",
