@@ -12,9 +12,8 @@
       "source": "github",
       "repository": "i484patch/i484-docs",
       "path": "skills/i484-docs",
-      "revision": "3a92e8025bc7d1dc6140687441797acdc506038b",
-      "role": "共有JSONモデルからA4調査・分析レポートのHTML/PDFとネイティブDOCXを生成するi484紙面スキル",
-      "ref": "a44350d0ec1951909ccd1848a35ba7c3685aba34"
+      "revision": "a44350d0ec1951909ccd1848a35ba7c3685aba34",
+      "role": "共有JSONモデルからA4調査・分析レポートのHTML/PDFとネイティブDOCXを生成するi484紙面スキル"
     },
     {
       "name": "learn-taste",
@@ -175,9 +174,8 @@
       "source": "github",
       "repository": "i484patch/i484-slides",
       "path": "skills/i484-slides",
-      "revision": "9c19e4c3d5a3d59e5482df8b9327034b69123b8a",
-      "role": "Slidevベースの16:9プレゼン/配布資料をi484紙面文法（18レイアウト・VoiceBubble・12和顔料ライブ配色・5語彙モーション）で制作・PDF出力・Playwright視覚QA",
-      "ref": "83b8a51e2d709d5b50d0a1ac502714287b86b61b"
+      "revision": "83b8a51e2d709d5b50d0a1ac502714287b86b61b",
+      "role": "Slidevベースの16:9プレゼン/配布資料をi484紙面文法（18レイアウト・VoiceBubble・12和顔料ライブ配色・5語彙モーション）で制作・PDF出力・Playwright視覚QA"
     },
     {
       "name": "i484-svg-art",
@@ -192,9 +190,8 @@
       "source": "github",
       "repository": "i484patch/i484-ui",
       "path": "skills/i484-ui",
-      "revision": "eb5aeaf2918f73fc2c681039375cf04580e716e2",
-      "role": "硬いナタデココ原則に基づく @i484patch/i484-ui の設計・実装（12和顔料・4面濃度イメージ・ハウス書体・5語彙モーション・監査）",
-      "ref": "6a919c3554216323e174a950ec7264f7f7afa62a"
+      "revision": "6a919c3554216323e174a950ec7264f7f7afa62a",
+      "role": "硬いナタデココ原則に基づく @i484patch/i484-ui の設計・実装（12和顔料・4面濃度イメージ・ハウス書体・5語彙モーション・監査）"
     },
     {
       "name": "stack-diagram",
